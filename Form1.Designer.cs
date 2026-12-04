@@ -45,27 +45,30 @@
             this.label3 = new System.Windows.Forms.Label();
             this.comboBoxWeapon1 = new System.Windows.Forms.ComboBox();
             this.comboBoxArmor1 = new System.Windows.Forms.ComboBox();
+            this.labelHPbar1 = new System.Windows.Forms.Label();
+            this.tableLayoutMiddle = new System.Windows.Forms.TableLayoutPanel();
+            this.textBoxBattleLog = new System.Windows.Forms.TextBox();
+            this.labelCountdown = new System.Windows.Forms.Label();
+            this.buttonStartFight = new System.Windows.Forms.Button();
             this.tableLayoutGladiator2 = new System.Windows.Forms.TableLayoutPanel();
-            this.textBoxName2 = new System.Windows.Forms.TextBox();
             this.buttonReady2 = new System.Windows.Forms.Button();
             this.label7 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.comboBoxWeapon2 = new System.Windows.Forms.ComboBox();
+            this.textBoxName2 = new System.Windows.Forms.TextBox();
             this.comboBoxArmor2 = new System.Windows.Forms.ComboBox();
-            this.buttonStartFight = new System.Windows.Forms.Button();
-            this.textBoxBattleLog = new System.Windows.Forms.TextBox();
-            this.tableLayoutMiddle = new System.Windows.Forms.TableLayoutPanel();
-            this.labelCountdown = new System.Windows.Forms.Label();
+            this.labelHPbar2 = new System.Windows.Forms.Label();
+            this.comboBoxWeapon2 = new System.Windows.Forms.ComboBox();
+            this.process1 = new System.Diagnostics.Process();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.tableLayoutFooter.SuspendLayout();
             this.tableLayoutHeader.SuspendLayout();
             this.tableLayoutMain.SuspendLayout();
             this.tableLayoutGladiator1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
+            this.tableLayoutMiddle.SuspendLayout();
             this.tableLayoutGladiator2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).BeginInit();
-            this.tableLayoutMiddle.SuspendLayout();
             this.SuspendLayout();
             // 
             // buttonExit
@@ -90,7 +93,6 @@
             this.pictureBox1.Size = new System.Drawing.Size(233, 81);
             this.pictureBox1.TabIndex = 21;
             this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // label10
             // 
@@ -135,7 +137,6 @@
             this.label11.TabIndex = 23;
             this.label11.Text = "Шефов Артём";
             this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.label11.Click += new System.EventHandler(this.label11_Click);
             // 
             // label12
             // 
@@ -202,16 +203,18 @@
             this.tableLayoutGladiator1.Controls.Add(this.label3, 1, 3);
             this.tableLayoutGladiator1.Controls.Add(this.comboBoxWeapon1, 1, 2);
             this.tableLayoutGladiator1.Controls.Add(this.comboBoxArmor1, 1, 4);
+            this.tableLayoutGladiator1.Controls.Add(this.labelHPbar1, 0, 6);
             this.tableLayoutGladiator1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutGladiator1.Location = new System.Drawing.Point(3, 96);
             this.tableLayoutGladiator1.Name = "tableLayoutGladiator1";
-            this.tableLayoutGladiator1.RowCount = 6;
+            this.tableLayoutGladiator1.RowCount = 7;
             this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 22.27926F));
             this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.01643F));
             this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.01643F));
             this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 6.77618F));
             this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 22.73782F));
             this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 17.16937F));
+            this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 41F));
             this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutGladiator1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
@@ -232,7 +235,7 @@
             this.textBoxName1.Margin = new System.Windows.Forms.Padding(50, 15, 50, 15);
             this.textBoxName1.Multiline = true;
             this.textBoxName1.Name = "textBoxName1";
-            this.textBoxName1.Size = new System.Drawing.Size(285, 65);
+            this.textBoxName1.Size = new System.Drawing.Size(285, 56);
             this.textBoxName1.TabIndex = 23;
             this.textBoxName1.Text = "Первый гладиатор";
             this.textBoxName1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
@@ -241,10 +244,10 @@
             // 
             this.pictureBox2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(3, 98);
+            this.pictureBox2.Location = new System.Drawing.Point(3, 89);
             this.pictureBox2.Name = "pictureBox2";
             this.tableLayoutGladiator1.SetRowSpan(this.pictureBox2, 4);
-            this.pictureBox2.Size = new System.Drawing.Size(186, 255);
+            this.pictureBox2.Size = new System.Drawing.Size(186, 229);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 22;
             this.pictureBox2.TabStop = false;
@@ -254,9 +257,9 @@
             this.tableLayoutGladiator1.SetColumnSpan(this.buttonReady1, 2);
             this.buttonReady1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.buttonReady1.Font = new System.Drawing.Font("Microsoft Sans Serif", 30F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonReady1.Location = new System.Drawing.Point(3, 359);
+            this.buttonReady1.Location = new System.Drawing.Point(3, 324);
             this.buttonReady1.Name = "buttonReady1";
-            this.buttonReady1.Size = new System.Drawing.Size(379, 69);
+            this.buttonReady1.Size = new System.Drawing.Size(379, 60);
             this.buttonReady1.TabIndex = 12;
             this.buttonReady1.Text = "К бою готов!";
             this.buttonReady1.UseVisualStyleBackColor = true;
@@ -265,193 +268,65 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label4.Dock = System.Windows.Forms.DockStyle.Left;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label4.Location = new System.Drawing.Point(195, 95);
+            this.label4.Location = new System.Drawing.Point(195, 86);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(187, 68);
+            this.label4.Size = new System.Drawing.Size(86, 61);
             this.label4.TabIndex = 15;
             this.label4.Text = "Оружие";
             this.label4.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            this.label4.Click += new System.EventHandler(this.label4_Click_1);
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label3.Dock = System.Windows.Forms.DockStyle.Left;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label3.Location = new System.Drawing.Point(195, 231);
+            this.label3.Location = new System.Drawing.Point(195, 208);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(187, 28);
+            this.label3.Size = new System.Drawing.Size(68, 26);
             this.label3.TabIndex = 17;
             this.label3.Text = "Броня";
             this.label3.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
             // comboBoxWeapon1
             // 
+            this.comboBoxWeapon1.Dock = System.Windows.Forms.DockStyle.Left;
             this.comboBoxWeapon1.FormattingEnabled = true;
             this.comboBoxWeapon1.Items.AddRange(new object[] {
             "Меч",
             "Топор",
             "Копьё"});
-            this.comboBoxWeapon1.Location = new System.Drawing.Point(195, 166);
+            this.comboBoxWeapon1.Location = new System.Drawing.Point(195, 150);
             this.comboBoxWeapon1.Name = "comboBoxWeapon1";
             this.comboBoxWeapon1.Size = new System.Drawing.Size(121, 21);
             this.comboBoxWeapon1.TabIndex = 24;
-            this.comboBoxWeapon1.SelectedIndexChanged += new System.EventHandler(this.comboBoxWeapon1_SelectedIndexChanged);
             // 
             // comboBoxArmor1
             // 
+            this.comboBoxArmor1.Dock = System.Windows.Forms.DockStyle.Left;
             this.comboBoxArmor1.FormattingEnabled = true;
             this.comboBoxArmor1.Items.AddRange(new object[] {
             "Лёгкая броня",
             "Средняя броня",
             "Тяжёлая броня"});
-            this.comboBoxArmor1.Location = new System.Drawing.Point(195, 262);
+            this.comboBoxArmor1.Location = new System.Drawing.Point(195, 237);
             this.comboBoxArmor1.Name = "comboBoxArmor1";
             this.comboBoxArmor1.Size = new System.Drawing.Size(121, 21);
             this.comboBoxArmor1.TabIndex = 25;
             // 
-            // tableLayoutGladiator2
+            // labelHPbar1
             // 
-            this.tableLayoutGladiator2.ColumnCount = 2;
-            this.tableLayoutGladiator2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutGladiator2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutGladiator2.Controls.Add(this.buttonReady2, 0, 5);
-            this.tableLayoutGladiator2.Controls.Add(this.label7, 0, 3);
-            this.tableLayoutGladiator2.Controls.Add(this.label8, 0, 1);
-            this.tableLayoutGladiator2.Controls.Add(this.pictureBox4, 1, 1);
-            this.tableLayoutGladiator2.Controls.Add(this.textBoxName2, 0, 0);
-            this.tableLayoutGladiator2.Controls.Add(this.comboBoxWeapon2, 0, 2);
-            this.tableLayoutGladiator2.Controls.Add(this.comboBoxArmor2, 0, 4);
-            this.tableLayoutGladiator2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutGladiator2.Location = new System.Drawing.Point(872, 96);
-            this.tableLayoutGladiator2.Name = "tableLayoutGladiator2";
-            this.tableLayoutGladiator2.RowCount = 6;
-            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 22.27926F));
-            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.01643F));
-            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.01643F));
-            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 6.77618F));
-            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 22.73782F));
-            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 17.16937F));
-            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutGladiator2.Size = new System.Drawing.Size(386, 431);
-            this.tableLayoutGladiator2.TabIndex = 28;
-            this.tableLayoutGladiator2.Paint += new System.Windows.Forms.PaintEventHandler(this.tableLayoutPanel4_Paint);
-            // 
-            // textBoxName2
-            // 
-            this.tableLayoutGladiator2.SetColumnSpan(this.textBoxName2, 2);
-            this.textBoxName2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textBoxName2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.textBoxName2.Location = new System.Drawing.Point(50, 15);
-            this.textBoxName2.Margin = new System.Windows.Forms.Padding(50, 15, 50, 15);
-            this.textBoxName2.Multiline = true;
-            this.textBoxName2.Name = "textBoxName2";
-            this.textBoxName2.Size = new System.Drawing.Size(286, 65);
-            this.textBoxName2.TabIndex = 22;
-            this.textBoxName2.Text = "Второй гладиатор";
-            this.textBoxName2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            // 
-            // buttonReady2
-            // 
-            this.tableLayoutGladiator2.SetColumnSpan(this.buttonReady2, 2);
-            this.buttonReady2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonReady2.Font = new System.Drawing.Font("Microsoft Sans Serif", 30F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonReady2.Location = new System.Drawing.Point(3, 359);
-            this.buttonReady2.Name = "buttonReady2";
-            this.buttonReady2.Size = new System.Drawing.Size(380, 69);
-            this.buttonReady2.TabIndex = 12;
-            this.buttonReady2.Text = "К бою готов!";
-            this.buttonReady2.UseVisualStyleBackColor = true;
-            this.buttonReady2.Click += new System.EventHandler(this.button5_Click);
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label7.Location = new System.Drawing.Point(3, 231);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(187, 28);
-            this.label7.TabIndex = 17;
-            this.label7.Text = "Броня";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            this.label7.Click += new System.EventHandler(this.label7_Click);
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label8.Location = new System.Drawing.Point(3, 95);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(187, 68);
-            this.label8.TabIndex = 15;
-            this.label8.Text = "Оружие";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
-            // 
-            // pictureBox4
-            // 
-            this.pictureBox4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pictureBox4.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox4.Image")));
-            this.pictureBox4.Location = new System.Drawing.Point(196, 98);
-            this.pictureBox4.Name = "pictureBox4";
-            this.tableLayoutGladiator2.SetRowSpan(this.pictureBox4, 4);
-            this.pictureBox4.Size = new System.Drawing.Size(187, 255);
-            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox4.TabIndex = 21;
-            this.pictureBox4.TabStop = false;
-            this.pictureBox4.Click += new System.EventHandler(this.pictureBox4_Click);
-            // 
-            // comboBoxWeapon2
-            // 
-            this.comboBoxWeapon2.FormattingEnabled = true;
-            this.comboBoxWeapon2.Items.AddRange(new object[] {
-            "Меч",
-            "Топор",
-            "Копьё"});
-            this.comboBoxWeapon2.Location = new System.Drawing.Point(3, 166);
-            this.comboBoxWeapon2.Name = "comboBoxWeapon2";
-            this.comboBoxWeapon2.Size = new System.Drawing.Size(121, 21);
-            this.comboBoxWeapon2.TabIndex = 23;
-            // 
-            // comboBoxArmor2
-            // 
-            this.comboBoxArmor2.FormattingEnabled = true;
-            this.comboBoxArmor2.Items.AddRange(new object[] {
-            "Лёгкая броня",
-            "Средняя броня",
-            "Тяжёлая броня"});
-            this.comboBoxArmor2.Location = new System.Drawing.Point(3, 262);
-            this.comboBoxArmor2.Name = "comboBoxArmor2";
-            this.comboBoxArmor2.Size = new System.Drawing.Size(121, 21);
-            this.comboBoxArmor2.TabIndex = 24;
-            // 
-            // buttonStartFight
-            // 
-            this.tableLayoutMiddle.SetColumnSpan(this.buttonStartFight, 2);
-            this.buttonStartFight.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.buttonStartFight.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonStartFight.Location = new System.Drawing.Point(3, 360);
-            this.buttonStartFight.Name = "buttonStartFight";
-            this.buttonStartFight.Size = new System.Drawing.Size(466, 68);
-            this.buttonStartFight.TabIndex = 10;
-            this.buttonStartFight.Text = "Начать бой";
-            this.buttonStartFight.UseVisualStyleBackColor = true;
-            this.buttonStartFight.Click += new System.EventHandler(this.buttonStartFight_Click);
-            // 
-            // textBoxBattleLog
-            // 
-            this.tableLayoutMiddle.SetColumnSpan(this.textBoxBattleLog, 2);
-            this.textBoxBattleLog.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.textBoxBattleLog.Location = new System.Drawing.Point(3, 72);
-            this.textBoxBattleLog.Multiline = true;
-            this.textBoxBattleLog.Name = "textBoxBattleLog";
-            this.textBoxBattleLog.Size = new System.Drawing.Size(466, 282);
-            this.textBoxBattleLog.TabIndex = 11;
+            this.labelHPbar1.AutoSize = true;
+            this.tableLayoutGladiator1.SetColumnSpan(this.labelHPbar1, 2);
+            this.labelHPbar1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.labelHPbar1.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelHPbar1.Location = new System.Drawing.Point(3, 387);
+            this.labelHPbar1.Name = "labelHPbar1";
+            this.labelHPbar1.Size = new System.Drawing.Size(379, 44);
+            this.labelHPbar1.TabIndex = 26;
+            this.labelHPbar1.Text = "HP: 300";
+            this.labelHPbar1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tableLayoutMiddle
             // 
@@ -470,16 +345,187 @@
             this.tableLayoutMiddle.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 73F));
             this.tableLayoutMiddle.Size = new System.Drawing.Size(472, 431);
             this.tableLayoutMiddle.TabIndex = 26;
-            this.tableLayoutMiddle.Paint += new System.Windows.Forms.PaintEventHandler(this.tableLayoutMiddle_Paint);
+            // 
+            // textBoxBattleLog
+            // 
+            this.textBoxBattleLog.BackColor = System.Drawing.Color.White;
+            this.tableLayoutMiddle.SetColumnSpan(this.textBoxBattleLog, 2);
+            this.textBoxBattleLog.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textBoxBattleLog.ForeColor = System.Drawing.SystemColors.WindowText;
+            this.textBoxBattleLog.Location = new System.Drawing.Point(3, 72);
+            this.textBoxBattleLog.Multiline = true;
+            this.textBoxBattleLog.Name = "textBoxBattleLog";
+            this.textBoxBattleLog.ReadOnly = true;
+            this.textBoxBattleLog.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.textBoxBattleLog.Size = new System.Drawing.Size(466, 282);
+            this.textBoxBattleLog.TabIndex = 11;
             // 
             // labelCountdown
             // 
             this.labelCountdown.AutoSize = true;
+            this.tableLayoutMiddle.SetColumnSpan(this.labelCountdown, 2);
+            this.labelCountdown.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.labelCountdown.Font = new System.Drawing.Font("Microsoft Sans Serif", 25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelCountdown.Location = new System.Drawing.Point(3, 0);
             this.labelCountdown.Name = "labelCountdown";
-            this.labelCountdown.Size = new System.Drawing.Size(46, 13);
+            this.labelCountdown.Size = new System.Drawing.Size(466, 69);
             this.labelCountdown.TabIndex = 12;
-            this.labelCountdown.Text = "счетчик";
+            this.labelCountdown.Text = "Боевой журнал";
+            this.labelCountdown.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // buttonStartFight
+            // 
+            this.tableLayoutMiddle.SetColumnSpan(this.buttonStartFight, 2);
+            this.buttonStartFight.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonStartFight.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonStartFight.Location = new System.Drawing.Point(3, 360);
+            this.buttonStartFight.Name = "buttonStartFight";
+            this.buttonStartFight.Size = new System.Drawing.Size(466, 68);
+            this.buttonStartFight.TabIndex = 10;
+            this.buttonStartFight.Text = "Начать бой";
+            this.buttonStartFight.UseVisualStyleBackColor = true;
+            this.buttonStartFight.Click += new System.EventHandler(this.buttonStartFight_Click);
+            // 
+            // tableLayoutGladiator2
+            // 
+            this.tableLayoutGladiator2.ColumnCount = 2;
+            this.tableLayoutGladiator2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutGladiator2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutGladiator2.Controls.Add(this.buttonReady2, 0, 5);
+            this.tableLayoutGladiator2.Controls.Add(this.label7, 0, 3);
+            this.tableLayoutGladiator2.Controls.Add(this.label8, 0, 1);
+            this.tableLayoutGladiator2.Controls.Add(this.pictureBox4, 1, 1);
+            this.tableLayoutGladiator2.Controls.Add(this.textBoxName2, 0, 0);
+            this.tableLayoutGladiator2.Controls.Add(this.comboBoxArmor2, 0, 4);
+            this.tableLayoutGladiator2.Controls.Add(this.labelHPbar2, 0, 6);
+            this.tableLayoutGladiator2.Controls.Add(this.comboBoxWeapon2, 0, 2);
+            this.tableLayoutGladiator2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutGladiator2.Location = new System.Drawing.Point(872, 96);
+            this.tableLayoutGladiator2.Name = "tableLayoutGladiator2";
+            this.tableLayoutGladiator2.RowCount = 7;
+            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 22.27926F));
+            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.01643F));
+            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.01643F));
+            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 6.77618F));
+            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 22.73782F));
+            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 17.16937F));
+            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 41F));
+            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutGladiator2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutGladiator2.Size = new System.Drawing.Size(386, 431);
+            this.tableLayoutGladiator2.TabIndex = 28;
+            // 
+            // buttonReady2
+            // 
+            this.tableLayoutGladiator2.SetColumnSpan(this.buttonReady2, 2);
+            this.buttonReady2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.buttonReady2.Font = new System.Drawing.Font("Microsoft Sans Serif", 30F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.buttonReady2.Location = new System.Drawing.Point(3, 324);
+            this.buttonReady2.Name = "buttonReady2";
+            this.buttonReady2.Size = new System.Drawing.Size(380, 60);
+            this.buttonReady2.TabIndex = 12;
+            this.buttonReady2.Text = "К бою готов!";
+            this.buttonReady2.UseVisualStyleBackColor = true;
+            this.buttonReady2.Click += new System.EventHandler(this.button5_Click);
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label7.Location = new System.Drawing.Point(122, 208);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(68, 26);
+            this.label7.TabIndex = 17;
+            this.label7.Text = "Броня";
+            this.label7.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Dock = System.Windows.Forms.DockStyle.Right;
+            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label8.Location = new System.Drawing.Point(104, 86);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(86, 61);
+            this.label8.TabIndex = 15;
+            this.label8.Text = "Оружие";
+            this.label8.TextAlign = System.Drawing.ContentAlignment.BottomLeft;
+            // 
+            // pictureBox4
+            // 
+            this.pictureBox4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBox4.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox4.Image")));
+            this.pictureBox4.Location = new System.Drawing.Point(196, 89);
+            this.pictureBox4.Name = "pictureBox4";
+            this.tableLayoutGladiator2.SetRowSpan(this.pictureBox4, 4);
+            this.pictureBox4.Size = new System.Drawing.Size(187, 229);
+            this.pictureBox4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox4.TabIndex = 21;
+            this.pictureBox4.TabStop = false;
+            // 
+            // textBoxName2
+            // 
+            this.tableLayoutGladiator2.SetColumnSpan(this.textBoxName2, 2);
+            this.textBoxName2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.textBoxName2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.textBoxName2.Location = new System.Drawing.Point(50, 15);
+            this.textBoxName2.Margin = new System.Windows.Forms.Padding(50, 15, 50, 15);
+            this.textBoxName2.Multiline = true;
+            this.textBoxName2.Name = "textBoxName2";
+            this.textBoxName2.Size = new System.Drawing.Size(286, 56);
+            this.textBoxName2.TabIndex = 22;
+            this.textBoxName2.Text = "Второй гладиатор";
+            this.textBoxName2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // comboBoxArmor2
+            // 
+            this.comboBoxArmor2.Dock = System.Windows.Forms.DockStyle.Right;
+            this.comboBoxArmor2.FormattingEnabled = true;
+            this.comboBoxArmor2.Items.AddRange(new object[] {
+            "Лёгкая броня",
+            "Средняя броня",
+            "Тяжёлая броня"});
+            this.comboBoxArmor2.Location = new System.Drawing.Point(69, 237);
+            this.comboBoxArmor2.Name = "comboBoxArmor2";
+            this.comboBoxArmor2.Size = new System.Drawing.Size(121, 21);
+            this.comboBoxArmor2.TabIndex = 24;
+            // 
+            // labelHPbar2
+            // 
+            this.labelHPbar2.AutoSize = true;
+            this.tableLayoutGladiator2.SetColumnSpan(this.labelHPbar2, 2);
+            this.labelHPbar2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.labelHPbar2.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelHPbar2.Location = new System.Drawing.Point(3, 387);
+            this.labelHPbar2.Name = "labelHPbar2";
+            this.labelHPbar2.Size = new System.Drawing.Size(380, 44);
+            this.labelHPbar2.TabIndex = 25;
+            this.labelHPbar2.Text = "HP: 300";
+            this.labelHPbar2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // comboBoxWeapon2
+            // 
+            this.comboBoxWeapon2.Dock = System.Windows.Forms.DockStyle.Right;
+            this.comboBoxWeapon2.FormattingEnabled = true;
+            this.comboBoxWeapon2.Items.AddRange(new object[] {
+            "Меч",
+            "Топор",
+            "Копьё"});
+            this.comboBoxWeapon2.Location = new System.Drawing.Point(69, 150);
+            this.comboBoxWeapon2.Name = "comboBoxWeapon2";
+            this.comboBoxWeapon2.Size = new System.Drawing.Size(121, 21);
+            this.comboBoxWeapon2.TabIndex = 23;
+            // 
+            // process1
+            // 
+            this.process1.StartInfo.Domain = "";
+            this.process1.StartInfo.LoadUserProfile = false;
+            this.process1.StartInfo.Password = null;
+            this.process1.StartInfo.StandardErrorEncoding = null;
+            this.process1.StartInfo.StandardOutputEncoding = null;
+            this.process1.StartInfo.UserName = "";
+            this.process1.SynchronizingObject = this;
             // 
             // Form1
             // 
@@ -488,8 +534,7 @@
             this.ClientSize = new System.Drawing.Size(1261, 625);
             this.Controls.Add(this.tableLayoutMain);
             this.Name = "Form1";
-            this.Text = "Form1";
-            this.Load += new System.EventHandler(this.Form1_Load);
+            this.Text = "Гладиаторский бой";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.tableLayoutFooter.ResumeLayout(false);
             this.tableLayoutFooter.PerformLayout();
@@ -499,11 +544,11 @@
             this.tableLayoutGladiator1.ResumeLayout(false);
             this.tableLayoutGladiator1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
+            this.tableLayoutMiddle.ResumeLayout(false);
+            this.tableLayoutMiddle.PerformLayout();
             this.tableLayoutGladiator2.ResumeLayout(false);
             this.tableLayoutGladiator2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox4)).EndInit();
-            this.tableLayoutMiddle.ResumeLayout(false);
-            this.tableLayoutMiddle.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -537,6 +582,9 @@
         private System.Windows.Forms.TextBox textBoxBattleLog;
         private System.Windows.Forms.Button buttonStartFight;
         private System.Windows.Forms.Label labelCountdown;
+        private System.Windows.Forms.Label labelHPbar1;
+        private System.Windows.Forms.Label labelHPbar2;
+        private System.Diagnostics.Process process1;
     }
 }
 

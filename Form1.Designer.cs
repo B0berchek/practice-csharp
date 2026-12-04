@@ -1,4 +1,4 @@
-﻿namespace WindowsFormsApp1
+﻿namespace WinFormHoroscope
 {
     partial class Form1
     {

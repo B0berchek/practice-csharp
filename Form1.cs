@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
 
-namespace WindowsFormsApp1
+namespace WinFormHoroscope
 {
     public partial class Form1 : Form
     {
@@ -14,7 +14,6 @@ namespace WindowsFormsApp1
         {
             InitializeComponent();
 
-            // СКОПИРОВАТЬ: dateTimePickerBirth
             dateTimePickerBirth.MaxDate = DateTime.Today;
 
             dateTimePickerBirth.ValueChanged += dateTimePickerBirth_ValueChanged;
@@ -22,39 +21,20 @@ namespace WindowsFormsApp1
             CalculateAll();
         }
 
-        // Основной метод, который выполняет все расчеты
         private void CalculateAll()
         {
             DateTime birth = dateTimePickerBirth.Value.Date;
             DateTime today = DateTime.Today;
 
-            // =====================================
-            // 1. ТЕКУЩАЯ ДАТА
-            // =====================================
-
-            // СКОПИРОВАТЬ: labelCurrentFull
             labelCurrentFull.Text = "Полная дата: " +
                 today.ToString("D", ru);
 
-            // СКОПИРОВАТЬ: labelCurrentShort
             labelCurrentShort.Text = "Краткая дата: " +
                 today.ToString("d", ru);
 
-
-            // =====================================
-            // 2. ДЕНЬ НЕДЕЛИ РОЖДЕНИЯ
-            // =====================================
-
-            // СКОПИРОВАТЬ: labelWeekDay
             labelWeekDay.Text = "День недели рождения: " +
                 birth.ToString("dddd", ru);
 
-
-            // =====================================
-            // 3. ВИСОКОСНЫЙ ГОД
-            // =====================================
-
-            // СКОПИРОВАТЬ: labelLeapYear
             if (DateTime.IsLeapYear(birth.Year))
             {
                 labelLeapYear.Text = "Год рождения високосный";
@@ -64,20 +44,9 @@ namespace WindowsFormsApp1
                 labelLeapYear.Text = "Год рождения не високосный";
             }
 
-
-            // =====================================
-            // 4. КОЛИЧЕСТВО ПРОЖИТЫХ ДНЕЙ
-            // =====================================
-
             int daysLived = (today - birth).Days;
 
-            // СКОПИРОВАТЬ: labelDaysLived
             labelDaysLived.Text = "Прожито дней: " + daysLived;
-
-
-            // =====================================
-            // 5. СЛЕДУЮЩИЙ ДЕНЬ РОЖДЕНИЯ
-            // =====================================
 
             DateTime nextBirthday = GetBirthdayDate(
                 birth, today.Year);
@@ -90,7 +59,6 @@ namespace WindowsFormsApp1
 
             int daysToBirthday = (nextBirthday - today).Days;
 
-            // СКОПИРОВАТЬ: labelBirthday
             if (daysToBirthday == 0)
             {
                 labelBirthday.Text = "Сегодня у вас день рождения!";
@@ -100,11 +68,6 @@ namespace WindowsFormsApp1
                 labelBirthday.Text = "До следующего дня рождения: " +
                     daysToBirthday + " дней";
             }
-
-
-            // =====================================
-            // 6. ПОЛНЫЕ ГОДЫ, МЕСЯЦЫ И ДНИ
-            // =====================================
 
             int years = today.Year - birth.Year;
 
@@ -125,36 +88,25 @@ namespace WindowsFormsApp1
             int remainingDays =
                 (today - lastDate.AddMonths(months)).Days;
 
-            // СКОПИРОВАТЬ: labelAge
             labelAge.Text = "Возраст: " + years + " лет, " +
                 months + " месяцев, " + remainingDays + " дней";
 
-
-            // =====================================
-            // 7. ЗАПАДНЫЙ ЗОДИАК
-            // =====================================
-
             string zodiac = GetZodiac(birth);
 
-            // СКОПИРОВАТЬ: labelZodiac
             labelZodiac.Text = "Знак Зодиака: " + zodiac;
 
-            // Путь к папкам с изображениями и описаниями
             string pathImages = Environment.CurrentDirectory +
                 @"\Images\";
 
             string pathInfo = Environment.CurrentDirectory +
                 @"\Info\";
 
-            // Путь к изображению
             string pathPhoto = pathImages + zodiac + ".png";
 
-            // Путь к текстовому файлу
             string pathText = pathInfo + zodiac + ".txt";
 
             try
             {
-                // СКОПИРОВАТЬ: pictureBoxZodiac
                 if (pictureBoxZodiac.Image != null)
                 {
                     pictureBoxZodiac.Image.Dispose();
@@ -162,7 +114,6 @@ namespace WindowsFormsApp1
 
                 pictureBoxZodiac.Image = Image.FromFile(pathPhoto);
 
-                // СКОПИРОВАТЬ: textBoxDescription
                 textBoxDescription.Text = File.ReadAllText(
                     pathText, System.Text.Encoding.UTF8);
             }
@@ -172,81 +123,49 @@ namespace WindowsFormsApp1
                     "Не удалось загрузить изображение или описание.";
             }
 
-
-            // =====================================
-            // 8. ВОСТОЧНЫЙ (КИТАЙСКИЙ) ГОРОСКОП
-            // =====================================
-
             string animal = GetChineseAnimal(birth.Year);
 
-            // СКОПИРОВАТЬ: labelChineseAnimal
             labelChineseAnimal.Text = "Восточный знак: " + animal;
 
-            // СКОПИРОВАТЬ: labelChineseDescription
             labelChineseDescription.Text =
                 GetAnimalDescription(animal);
 
-
-            // =====================================
-            // 9. ПРИРОДНАЯ СТИХИЯ
-            // =====================================
-
             string element = GetChineseElement(birth.Year);
 
-            // СКОПИРОВАТЬ: labelElement
             labelElement.Text = "Природная стихия: " + element;
 
-            // СКОПИРОВАТЬ: labelElementDescription
             labelElementDescription.Text =
                 GetElementDescription(element);
 
-
-            // =====================================
-            // 10. НУМЕРОЛОГИЧЕСКИЙ ГОРОСКОП
-            // =====================================
-
-            // Персональное число по дате рождения
             int personalNumber = ReduceNumber(
                 SumDigits(birth.Day) +
                 SumDigits(birth.Month) +
                 SumDigits(birth.Year));
 
-            // Персональное число текущего года
             int personalYear = ReduceNumber(
                 SumDigits(birth.Day) +
                 SumDigits(birth.Month) +
                 SumDigits(today.Year));
 
-            // Персональное число текущего месяца
             int personalMonth = ReduceNumber(
                 personalYear + today.Month);
 
-            // Персональное число текущего дня
             int personalDay = ReduceNumber(
                 personalMonth + today.Day);
 
-            // СКОПИРОВАТЬ: labelNumerologyDay
             labelNumerologyDay.Text =
                 "Число дня: " + personalDay +
                 " — " + GetNumberDescription(personalDay);
 
-            // СКОПИРОВАТЬ: labelNumerologyMonth
             labelNumerologyMonth.Text =
                 "Число месяца: " + personalMonth +
                 " — " + GetNumberDescription(personalMonth);
 
-            // СКОПИРОВАТЬ: labelNumerologyYear
             labelNumerologyYear.Text =
                 "Число года: " + personalYear +
                 " — " + GetNumberDescription(personalYear);
         }
 
-
-        // =====================================
-        // ДОПОЛНИТЕЛЬНЫЕ МЕТОДЫ
-        // =====================================
-
-        // Получение даты следующего дня рождения
         private DateTime GetBirthdayDate(DateTime birth, int year)
         {
             int day = Math.Min(
@@ -256,8 +175,6 @@ namespace WindowsFormsApp1
             return new DateTime(year, birth.Month, day);
         }
 
-
-        // Определение западного знака Зодиака
         private string GetZodiac(DateTime date)
         {
             int day = date.Day;
@@ -310,8 +227,6 @@ namespace WindowsFormsApp1
             return "Рыбы";
         }
 
-
-        // Определение животного китайского гороскопа
         private string GetChineseAnimal(int year)
         {
             string[] animals =
@@ -324,8 +239,6 @@ namespace WindowsFormsApp1
             return animals[(year - 4) % 12];
         }
 
-
-        // Определение китайской стихии
         private string GetChineseElement(int year)
         {
             string[] elements =
@@ -338,8 +251,6 @@ namespace WindowsFormsApp1
             return elements[index];
         }
 
-
-        // Описание животного
         private string GetAnimalDescription(string animal)
         {
             switch (animal)
@@ -394,8 +305,6 @@ namespace WindowsFormsApp1
             }
         }
 
-
-        // Описание природной стихии
         private string GetElementDescription(string element)
         {
             switch (element)
@@ -422,8 +331,6 @@ namespace WindowsFormsApp1
             }
         }
 
-
-        // Сложение цифр числа
         private int SumDigits(int number)
         {
             int sum = 0;
@@ -437,8 +344,6 @@ namespace WindowsFormsApp1
             return sum;
         }
 
-
-        // Приведение числа к одной цифре
         private int ReduceNumber(int number)
         {
             while (number > 9)
@@ -449,8 +354,6 @@ namespace WindowsFormsApp1
             return number;
         }
 
-
-        // Описание нумерологического числа
         private string GetNumberDescription(int number)
         {
             switch (number)
@@ -467,8 +370,6 @@ namespace WindowsFormsApp1
             }
         }
 
-
-        // Событие изменения даты рождения
         private void dateTimePickerBirth_ValueChanged(
             object sender, EventArgs e)
         {

@@ -1,0 +1,11 @@
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormHoroscope.csproj.AssemblyReference.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormHoroscope.csproj.SuggestedBindingRedirects.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WindowsFormsApp1.Form1.resources
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormHoroscope.Properties.Resources.resources
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormHoroscope.csproj.GenerateResource.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormHoroscope.csproj.CoreCompileInputs.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\bin\Debug\WinFormHoroscope.exe.config
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\bin\Debug\WinFormHoroscope.exe
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\bin\Debug\WinFormHoroscope.pdb
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormHoroscope.exe
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormHoroscope.pdb

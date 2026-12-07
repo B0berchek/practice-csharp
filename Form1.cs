@@ -26,10 +26,10 @@ namespace WinFormHoroscope
             DateTime birth = dateTimePickerBirth.Value.Date;
             DateTime today = DateTime.Today;
 
-            labelCurrentFull.Text = "Полная дата: " +
+            labelCurrentFull.Text = "Сегодня:\n\r" +
                 today.ToString("D", ru);
 
-            labelCurrentShort.Text = "Краткая дата: " +
+            labelCurrentShort.Text = "Краткий формат:\n\r" +
                 today.ToString("d", ru);
 
             labelWeekDay.Text = "День недели рождения: " +
@@ -93,15 +93,15 @@ namespace WinFormHoroscope
 
             string zodiac = GetZodiac(birth);
 
-            labelZodiac.Text = "Знак Зодиака: " + zodiac;
+            labelZodiac.Text = "Ваш знак Зодиака:\n\r" + zodiac;
 
             string pathImages = Environment.CurrentDirectory +
-                @"\Images\";
+                @"\assets\images\zodiac\";
 
             string pathInfo = Environment.CurrentDirectory +
-                @"\Info\";
+                @"\assets\info\";
 
-            string pathPhoto = pathImages + zodiac + ".png";
+            string pathPhoto = pathImages + zodiac + ".jpg";
 
             string pathText = pathInfo + zodiac + ".txt";
 
@@ -374,6 +374,11 @@ namespace WinFormHoroscope
             object sender, EventArgs e)
         {
             CalculateAll();
+        }
+
+        private void textBoxDescription_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

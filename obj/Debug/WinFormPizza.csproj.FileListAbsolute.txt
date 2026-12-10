@@ -1,0 +1,11 @@
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\bin\Debug\WinFormPizza.exe.config
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\bin\Debug\WinFormPizza.exe
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\bin\Debug\WinFormPizza.pdb
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormPizza.csproj.AssemblyReference.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormPizza.csproj.SuggestedBindingRedirects.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormPizza.Form1.resources
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormPizza.Properties.Resources.resources
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormPizza.csproj.GenerateResource.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormPizza.csproj.CoreCompileInputs.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormPizza.exe
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormPizza.pdb

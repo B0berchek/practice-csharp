@@ -2,6 +2,7 @@
 using System.Drawing;
 using System.Globalization;
 using System.IO;
+using System.Text;
 using System.Windows.Forms;
 
 namespace WinFormHoroscope
@@ -16,158 +17,13 @@ namespace WinFormHoroscope
 
             dateTimePickerBirth.MaxDate = DateTime.Today;
 
-            dateTimePickerBirth.ValueChanged += dateTimePickerBirth_ValueChanged;
-
-            CalculateAll();
-        }
-
-        private void CalculateAll()
-        {
-            DateTime birth = dateTimePickerBirth.Value.Date;
-            DateTime today = DateTime.Today;
-
-            labelCurrentFull.Text = "Сегодня:\n\r" +
-                today.ToString("D", ru);
-
-            labelCurrentShort.Text = "Краткий формат:\n\r" +
-                today.ToString("d", ru);
-
-            labelWeekDay.Text = "День недели рождения: " +
-                birth.ToString("dddd", ru);
-
-            if (DateTime.IsLeapYear(birth.Year))
-            {
-                labelLeapYear.Text = "Год рождения високосный";
-            }
-            else
-            {
-                labelLeapYear.Text = "Год рождения не високосный";
-            }
-
-            int daysLived = (today - birth).Days;
-
-            labelDaysLived.Text = "Прожито дней: " + daysLived;
-
-            DateTime nextBirthday = GetBirthdayDate(
-                birth, today.Year);
-
-            if (nextBirthday < today)
-            {
-                nextBirthday = GetBirthdayDate(
-                    birth, today.Year + 1);
-            }
-
-            int daysToBirthday = (nextBirthday - today).Days;
-
-            if (daysToBirthday == 0)
-            {
-                labelBirthday.Text = "Сегодня у вас день рождения!";
-            }
-            else
-            {
-                labelBirthday.Text = "До следующего дня рождения: " +
-                    daysToBirthday + " дней";
-            }
-
-            int years = today.Year - birth.Year;
-
-            if (birth.AddYears(years) > today)
-            {
-                years--;
-            }
-
-            DateTime lastDate = birth.AddYears(years);
-
-            int months = 0;
-
-            while (lastDate.AddMonths(months + 1) <= today)
-            {
-                months++;
-            }
-
-            int remainingDays =
-                (today - lastDate.AddMonths(months)).Days;
-
-            labelAge.Text = "Возраст: " + years + " лет, " +
-                months + " месяцев, " + remainingDays + " дней";
-
-            string zodiac = GetZodiac(birth);
-
-            labelZodiac.Text = "Ваш знак Зодиака:\n\r" + zodiac;
-
-            string pathImages = Environment.CurrentDirectory +
-                @"\assets\images\zodiac\";
-
-            string pathInfo = Environment.CurrentDirectory +
-                @"\assets\info\";
-
-            string pathPhoto = pathImages + zodiac + ".jpg";
-
-            string pathText = pathInfo + zodiac + ".txt";
-
-            try
-            {
-                if (pictureBoxZodiac.Image != null)
-                {
-                    pictureBoxZodiac.Image.Dispose();
-                }
-
-                pictureBoxZodiac.Image = Image.FromFile(pathPhoto);
-
-                textBoxDescription.Text = File.ReadAllText(
-                    pathText, System.Text.Encoding.UTF8);
-            }
-            catch
-            {
-                textBoxDescription.Text =
-                    "Не удалось загрузить изображение или описание.";
-            }
-
-            string animal = GetChineseAnimal(birth.Year);
-
-            labelChineseAnimal.Text = "Восточный знак: " + animal;
-
-            labelChineseDescription.Text =
-                GetAnimalDescription(animal);
-
-            string element = GetChineseElement(birth.Year);
-
-            labelElement.Text = "Природная стихия: " + element;
-
-            labelElementDescription.Text =
-                GetElementDescription(element);
-
-            int personalNumber = ReduceNumber(
-                SumDigits(birth.Day) +
-                SumDigits(birth.Month) +
-                SumDigits(birth.Year));
-
-            int personalYear = ReduceNumber(
-                SumDigits(birth.Day) +
-                SumDigits(birth.Month) +
-                SumDigits(today.Year));
-
-            int personalMonth = ReduceNumber(
-                personalYear + today.Month);
-
-            int personalDay = ReduceNumber(
-                personalMonth + today.Day);
-
-            labelNumerologyDay.Text =
-                "Число дня: " + personalDay +
-                " — " + GetNumberDescription(personalDay);
-
-            labelNumerologyMonth.Text =
-                "Число месяца: " + personalMonth +
-                " — " + GetNumberDescription(personalMonth);
-
-            labelNumerologyYear.Text =
-                "Число года: " + personalYear +
-                " — " + GetNumberDescription(personalYear);
+            CalculateHoroscope();
+            CalculateBiorhythm();
         }
 
         private DateTime GetBirthdayDate(DateTime birth, int year)
         {
+            // Если в месяце меньше дней чем день рождение, то берём последний день этого месяца
             int day = Math.Min(
                 birth.Day,
                 DateTime.DaysInMonth(year, birth.Month));
@@ -227,6 +83,9 @@ namespace WinFormHoroscope
             return "Рыбы";
         }
 
+
+        // Китайский элемент и животное
+
         private string GetChineseAnimal(int year)
         {
             string[] animals =
@@ -236,6 +95,7 @@ namespace WinFormHoroscope
                 "Обезьяна", "Петух", "Собака", "Свинья"
             };
 
+            // Формула нейрослоп, не нашёл источник (именно с формулой)
             return animals[(year - 4) % 12];
         }
 
@@ -246,9 +106,8 @@ namespace WinFormHoroscope
                 "Дерево", "Огонь", "Земля", "Металл", "Вода"
             };
 
-            int index = ((year - 4) % 10) / 2;
-
-            return elements[index];
+            // Формула нейрослоп, не нашёл источник (именно с формулой)
+            return elements[((year - 4) % 10) / 2];
         }
 
         private string GetAnimalDescription(string animal)
@@ -331,6 +190,9 @@ namespace WinFormHoroscope
             }
         }
 
+
+        // Нумералогия
+
         private int SumDigits(int number)
         {
             int sum = 0;
@@ -344,6 +206,11 @@ namespace WinFormHoroscope
             return sum;
         }
 
+        /// <summary>
+        /// Превращение в однозначное число
+        /// </summary>
+        /// <param name="number"></param>
+        /// <returns></returns>
         private int ReduceNumber(int number)
         {
             while (number > 9)
@@ -355,30 +222,205 @@ namespace WinFormHoroscope
         }
 
         private string GetNumberDescription(int number)
-        {
+        { 
             switch (number)
             {
-                case 1: return "Лидерство и самостоятельность";
-                case 2: return "Дипломатия и сотрудничество";
-                case 3: return "Творчество и общительность";
-                case 4: return "Порядок и стабильность";
-                case 5: return "Свобода и перемены";
-                case 6: return "Забота и ответственность";
-                case 7: return "Анализ и саморазвитие";
-                case 8: return "Целеустремленность и успех";
-                default: return "Гармония и завершение";
+                case 1:
+                    return "Лидерство и самостоятельность";
+                case 2: 
+                    return "Дипломатия и сотрудничество";
+                case 3: 
+                    return "Творчество и общительность";
+                case 4: 
+                    return "Порядок и стабильность";
+                case 5: 
+                    return "Свобода и перемены";
+                case 6: 
+                    return "Забота и ответственность";
+                case 7: 
+                    return "Анализ и саморазвитие";
+                case 8: 
+                    return "Целеустремленность и успех";
+                default: // case 9. Если не ставить дефолт, то метод начинает ругаться
+                    return "Гармония и завершение";
             }
         }
 
-        private void dateTimePickerBirth_ValueChanged(
-            object sender, EventArgs e)
+        /// <summary>
+        /// Расчёт гороскопов
+        /// </summary>
+        private void CalculateHoroscope()
         {
-            CalculateAll();
+
+            // Расчёты
+            DateTime birth = dateTimePickerBirth.Value.Date;
+            DateTime today = DateTime.Today;
+
+            // Сколько дней жил
+            int daysLived = (today - birth).Days;
+
+            // Когда день рождения в этом году
+            DateTime nextBirthday = GetBirthdayDate(birth, today.Year);
+
+            // Если день рожденья был ДО сегодня, то смотрим следующий год
+            if (nextBirthday < today)
+            {
+                nextBirthday = GetBirthdayDate(birth, today.Year + 1);
+            }
+
+            // Кол. дней до ДР
+            int daysToBirthday = (nextBirthday - today).Days;
+
+            // Разница в годах между рождением и сегодня
+            int years = today.Year - birth.Year;
+
+            // Последний ДР
+            DateTime lastDate = birth.AddYears(years);
+
+            // Если день рождения ещё не наступил, уменьшаем возраст на 1
+            if (lastDate > today)
+            {
+                years--;
+            }
+
+            // Считаем сколько месяцев
+            int months = 0;
+            while (lastDate.AddMonths(months + 1) <= today)
+            {
+                months++;
+            }
+
+            // Считаем сколько дней
+            int remainingDays =
+                (today - lastDate.AddMonths(months)).Days;
+
+
+            // Зодиак
+            string zodiac = GetZodiac(birth);
+
+            // Китайские
+            string animal = GetChineseAnimal(birth.Year);
+            string element = GetChineseElement(birth.Year);
+
+            // Нумералогия
+            int personalNumber = ReduceNumber(
+                SumDigits(birth.Day) +
+                SumDigits(birth.Month) +
+                SumDigits(birth.Year));
+
+            int personalYear = ReduceNumber(
+                SumDigits(birth.Day) +
+                SumDigits(birth.Month) +
+                SumDigits(today.Year));
+
+            int personalMonth = ReduceNumber(
+                personalYear + today.Month);
+
+            int personalDay = ReduceNumber(
+                personalMonth + today.Day);
+
+
+            // Выбор картинок
+            // Источник: https://annapolani.com/zodiac-kartina
+            string pathImages = Environment.CurrentDirectory +
+                @"\assets\images\zodiac\";
+
+            // Источник: https://ru.wikipedia.org/wiki/%D0%AD%D1%84%D1%84%D0%B5%D0%BA%D1%82_%D0%91%D0%B0%D1%80%D0%BD%D1%83%D0%BC%D0%B0#%C2%AB%D0%A2%D0%B0%D0%B8%D0%BD%D1%81%D1%82%D0%B2%D0%BE_%D0%B4%D0%B5%D0%BC%D0%B0%D0%B3%D0%BE%D0%B3%D0%B8%D0%B8%C2%BB_%D0%BF%D0%BE_%D0%92._%D0%9B._%D0%9B%D0%B5%D0%B2%D0%B8
+            string pathInfo = Environment.CurrentDirectory +
+                @"\assets\info\";
+
+            string pathPhoto = pathImages + zodiac + ".jpg";
+
+            string pathText = pathInfo + zodiac + ".txt";
+
+            // Вставка
+            // *У нас label-ы, так что без StringBuilder
+
+            labelCurrentFull.Text = "Сегодня:\n\r" +
+                today.ToString("D", ru);
+
+            labelCurrentShort.Text = "Краткий формат:\n\r" +
+                today.ToString("d", ru);
+
+            labelWeekDay.Text = "День недели рождения: " +
+                birth.ToString("dddd", ru);
+
+            if (DateTime.IsLeapYear(birth.Year))
+            {
+                labelLeapYear.Text = "Год рождения високосный";
+            }
+            else
+            {
+                labelLeapYear.Text = "Год рождения не високосный";
+            }
+
+            labelDaysLived.Text = "Прожито дней: " + daysLived;
+
+            if (daysToBirthday == 0)
+            {
+                labelBirthday.Text = "Сегодня у вас день рождения!";
+            }
+            else
+            {
+                labelBirthday.Text = "До следующего дня рождения: " +
+                    daysToBirthday + " дней";
+            }
+
+            labelAge.Text = "Возраст: " + years + " лет, " +
+                months + " месяцев, " + remainingDays + " дней";
+
+            labelZodiac.Text = "Ваш знак Зодиака:\n\r" + zodiac;
+
+            try
+            {
+                // Очищаем картинку из памяти, иначе может потечь
+                // хотя программа и короткоживущая
+                if (pictureBoxZodiac.Image != null)
+                {
+                    pictureBoxZodiac.Image.Dispose();
+                }
+
+                pictureBoxZodiac.Image = Image.FromFile(pathPhoto);
+
+                textBoxDescription.Text = File.ReadAllText(
+                    pathText, System.Text.Encoding.UTF8);
+            }
+            catch
+            {
+                textBoxDescription.Text =
+                    "Не удалось загрузить изображение или описание.";
+            }
+
+            labelChineseAnimal.Text = "Восточный знак: " + animal;
+            labelChineseDescription.Text = GetAnimalDescription(animal);
+
+            labelElement.Text = "Природная стихия: " + element;
+            labelElementDescription.Text = GetElementDescription(element);
+
+            labelNumerologyDay.Text =
+                "Число дня: " + personalDay +
+                " — " + GetNumberDescription(personalDay);
+
+            labelNumerologyMonth.Text =
+                "Число месяца: " + personalMonth +
+                " — " + GetNumberDescription(personalMonth);
+
+            labelNumerologyYear.Text =
+                "Число года: " + personalYear +
+                " — " + GetNumberDescription(personalYear);
         }
 
-        private void textBoxDescription_TextChanged(object sender, EventArgs e)
+        /// <summary>
+        /// Расчёт биоритмов
+        /// </summary>
+        private void CalculateBiorhythm()
         {
 
+        }
+
+        private void dateTimePickerBirth_ValueChanged(object sender, EventArgs e)
+        {
+            CalculateHoroscope();
         }
     }
 }

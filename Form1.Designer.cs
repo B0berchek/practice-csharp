@@ -47,17 +47,22 @@
             this.pictureBoxZodiac = new System.Windows.Forms.PictureBox();
             this.textBoxDescription = new System.Windows.Forms.TextBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.dateTimePickerBirth = new System.Windows.Forms.DateTimePicker();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
-            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
-            this.textBox1 = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+            this.dateTimePickerBirth = new System.Windows.Forms.DateTimePicker();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabPageHoroscope = new System.Windows.Forms.TabPage();
+            this.tabPageBiorhythm = new System.Windows.Forms.TabPage();
+            this.webBrowser1 = new System.Windows.Forms.WebBrowser();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxZodiac)).BeginInit();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.tabControl1.SuspendLayout();
+            this.tabPageHoroscope.SuspendLayout();
+            this.tabPageBiorhythm.SuspendLayout();
             this.SuspendLayout();
             // 
             // labelCurrentFull
@@ -67,7 +72,7 @@
             this.labelCurrentFull.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelCurrentFull.Location = new System.Drawing.Point(3, 79);
             this.labelCurrentFull.Name = "labelCurrentFull";
-            this.labelCurrentFull.Size = new System.Drawing.Size(355, 61);
+            this.labelCurrentFull.Size = new System.Drawing.Size(609, 61);
             this.labelCurrentFull.TabIndex = 1;
             this.labelCurrentFull.Text = "labelCurrentFull";
             this.labelCurrentFull.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -79,7 +84,7 @@
             this.labelCurrentShort.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelCurrentShort.Location = new System.Drawing.Point(3, 140);
             this.labelCurrentShort.Name = "labelCurrentShort";
-            this.labelCurrentShort.Size = new System.Drawing.Size(355, 85);
+            this.labelCurrentShort.Size = new System.Drawing.Size(609, 85);
             this.labelCurrentShort.TabIndex = 2;
             this.labelCurrentShort.Text = "labelCurrentShort";
             this.labelCurrentShort.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -89,9 +94,9 @@
             this.labelWeekDay.AutoSize = true;
             this.labelWeekDay.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelWeekDay.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelWeekDay.Location = new System.Drawing.Point(3, 46);
+            this.labelWeekDay.Location = new System.Drawing.Point(3, 51);
             this.labelWeekDay.Name = "labelWeekDay";
-            this.labelWeekDay.Size = new System.Drawing.Size(267, 46);
+            this.labelWeekDay.Size = new System.Drawing.Size(341, 51);
             this.labelWeekDay.TabIndex = 3;
             this.labelWeekDay.Text = "labelWeekDay";
             this.labelWeekDay.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -101,9 +106,9 @@
             this.labelLeapYear.AutoSize = true;
             this.labelLeapYear.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelLeapYear.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelLeapYear.Location = new System.Drawing.Point(3, 92);
+            this.labelLeapYear.Location = new System.Drawing.Point(3, 102);
             this.labelLeapYear.Name = "labelLeapYear";
-            this.labelLeapYear.Size = new System.Drawing.Size(267, 46);
+            this.labelLeapYear.Size = new System.Drawing.Size(341, 51);
             this.labelLeapYear.TabIndex = 4;
             this.labelLeapYear.Text = "labelLeapYear";
             this.labelLeapYear.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -113,9 +118,9 @@
             this.labelDaysLived.AutoSize = true;
             this.labelDaysLived.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelDaysLived.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelDaysLived.Location = new System.Drawing.Point(3, 184);
+            this.labelDaysLived.Location = new System.Drawing.Point(3, 204);
             this.labelDaysLived.Name = "labelDaysLived";
-            this.labelDaysLived.Size = new System.Drawing.Size(267, 46);
+            this.labelDaysLived.Size = new System.Drawing.Size(341, 51);
             this.labelDaysLived.TabIndex = 5;
             this.labelDaysLived.Text = "labelDaysLived";
             this.labelDaysLived.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -125,9 +130,9 @@
             this.labelBirthday.AutoSize = true;
             this.labelBirthday.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelBirthday.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelBirthday.Location = new System.Drawing.Point(3, 138);
+            this.labelBirthday.Location = new System.Drawing.Point(3, 153);
             this.labelBirthday.Name = "labelBirthday";
-            this.labelBirthday.Size = new System.Drawing.Size(267, 46);
+            this.labelBirthday.Size = new System.Drawing.Size(341, 51);
             this.labelBirthday.TabIndex = 6;
             this.labelBirthday.Text = "labelBirthday";
             this.labelBirthday.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -137,9 +142,9 @@
             this.labelAge.AutoSize = true;
             this.labelAge.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelAge.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelAge.Location = new System.Drawing.Point(3, 230);
+            this.labelAge.Location = new System.Drawing.Point(3, 255);
             this.labelAge.Name = "labelAge";
-            this.labelAge.Size = new System.Drawing.Size(267, 46);
+            this.labelAge.Size = new System.Drawing.Size(341, 51);
             this.labelAge.TabIndex = 7;
             this.labelAge.Text = "labelAge";
             this.labelAge.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -151,7 +156,7 @@
             this.labelZodiac.Font = new System.Drawing.Font("Microsoft Sans Serif", 25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelZodiac.Location = new System.Drawing.Point(3, 0);
             this.labelZodiac.Name = "labelZodiac";
-            this.labelZodiac.Size = new System.Drawing.Size(331, 171);
+            this.labelZodiac.Size = new System.Drawing.Size(331, 187);
             this.labelZodiac.TabIndex = 9;
             this.labelZodiac.Text = "labelZodiac";
             this.labelZodiac.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -161,9 +166,9 @@
             this.labelChineseAnimal.AutoSize = true;
             this.labelChineseAnimal.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelChineseAnimal.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelChineseAnimal.Location = new System.Drawing.Point(3, 276);
+            this.labelChineseAnimal.Location = new System.Drawing.Point(3, 306);
             this.labelChineseAnimal.Name = "labelChineseAnimal";
-            this.labelChineseAnimal.Size = new System.Drawing.Size(267, 46);
+            this.labelChineseAnimal.Size = new System.Drawing.Size(341, 51);
             this.labelChineseAnimal.TabIndex = 11;
             this.labelChineseAnimal.Text = "labelChineseAnimal";
             this.labelChineseAnimal.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -173,9 +178,9 @@
             this.labelChineseDescription.AutoSize = true;
             this.labelChineseDescription.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelChineseDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelChineseDescription.Location = new System.Drawing.Point(3, 322);
+            this.labelChineseDescription.Location = new System.Drawing.Point(3, 357);
             this.labelChineseDescription.Name = "labelChineseDescription";
-            this.labelChineseDescription.Size = new System.Drawing.Size(267, 46);
+            this.labelChineseDescription.Size = new System.Drawing.Size(341, 51);
             this.labelChineseDescription.TabIndex = 13;
             this.labelChineseDescription.Text = "labelChineseDescription";
             this.labelChineseDescription.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -185,9 +190,9 @@
             this.labelElement.AutoSize = true;
             this.labelElement.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelElement.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelElement.Location = new System.Drawing.Point(3, 368);
+            this.labelElement.Location = new System.Drawing.Point(3, 408);
             this.labelElement.Name = "labelElement";
-            this.labelElement.Size = new System.Drawing.Size(267, 46);
+            this.labelElement.Size = new System.Drawing.Size(341, 51);
             this.labelElement.TabIndex = 15;
             this.labelElement.Text = "labelElement";
             this.labelElement.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -197,9 +202,9 @@
             this.labelElementDescription.AutoSize = true;
             this.labelElementDescription.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelElementDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelElementDescription.Location = new System.Drawing.Point(3, 414);
+            this.labelElementDescription.Location = new System.Drawing.Point(3, 459);
             this.labelElementDescription.Name = "labelElementDescription";
-            this.labelElementDescription.Size = new System.Drawing.Size(267, 46);
+            this.labelElementDescription.Size = new System.Drawing.Size(341, 51);
             this.labelElementDescription.TabIndex = 17;
             this.labelElementDescription.Text = "labelElementDescription";
             this.labelElementDescription.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -209,9 +214,9 @@
             this.labelNumerologyDay.AutoSize = true;
             this.labelNumerologyDay.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelNumerologyDay.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelNumerologyDay.Location = new System.Drawing.Point(3, 460);
+            this.labelNumerologyDay.Location = new System.Drawing.Point(3, 510);
             this.labelNumerologyDay.Name = "labelNumerologyDay";
-            this.labelNumerologyDay.Size = new System.Drawing.Size(267, 46);
+            this.labelNumerologyDay.Size = new System.Drawing.Size(341, 51);
             this.labelNumerologyDay.TabIndex = 19;
             this.labelNumerologyDay.Text = "labelNumerologyDay";
             this.labelNumerologyDay.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -221,9 +226,9 @@
             this.labelNumerologyMonth.AutoSize = true;
             this.labelNumerologyMonth.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelNumerologyMonth.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelNumerologyMonth.Location = new System.Drawing.Point(3, 506);
+            this.labelNumerologyMonth.Location = new System.Drawing.Point(3, 561);
             this.labelNumerologyMonth.Name = "labelNumerologyMonth";
-            this.labelNumerologyMonth.Size = new System.Drawing.Size(267, 46);
+            this.labelNumerologyMonth.Size = new System.Drawing.Size(341, 51);
             this.labelNumerologyMonth.TabIndex = 21;
             this.labelNumerologyMonth.Text = "labelNumerologyMonth";
             this.labelNumerologyMonth.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -233,9 +238,9 @@
             this.labelNumerologyYear.AutoSize = true;
             this.labelNumerologyYear.Dock = System.Windows.Forms.DockStyle.Fill;
             this.labelNumerologyYear.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelNumerologyYear.Location = new System.Drawing.Point(3, 552);
+            this.labelNumerologyYear.Location = new System.Drawing.Point(3, 612);
             this.labelNumerologyYear.Name = "labelNumerologyYear";
-            this.labelNumerologyYear.Size = new System.Drawing.Size(267, 57);
+            this.labelNumerologyYear.Size = new System.Drawing.Size(341, 57);
             this.labelNumerologyYear.TabIndex = 23;
             this.labelNumerologyYear.Text = "labelNumerologyYear";
             this.labelNumerologyYear.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -243,7 +248,7 @@
             // pictureBoxZodiac
             // 
             this.pictureBoxZodiac.Image = ((System.Drawing.Image)(resources.GetObject("pictureBoxZodiac.Image")));
-            this.pictureBoxZodiac.Location = new System.Drawing.Point(3, 174);
+            this.pictureBoxZodiac.Location = new System.Drawing.Point(3, 190);
             this.pictureBoxZodiac.Name = "pictureBoxZodiac";
             this.pictureBoxZodiac.Size = new System.Drawing.Size(331, 416);
             this.pictureBoxZodiac.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -259,37 +264,27 @@
             this.textBoxDescription.Name = "textBoxDescription";
             this.textBoxDescription.ReadOnly = true;
             this.textBoxDescription.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textBoxDescription.Size = new System.Drawing.Size(321, 315);
+            this.textBoxDescription.Size = new System.Drawing.Size(575, 375);
             this.textBoxDescription.TabIndex = 25;
             // 
             // tableLayoutPanel1
             // 
             this.tableLayoutPanel1.ColumnCount = 3;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 337F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 367F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 279F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 621F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 353F));
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 2, 0);
             this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel3, 1, 0);
             this.tableLayoutPanel1.Controls.Add(this.pictureBoxZodiac, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.labelZodiac, 0, 0);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(3, 3);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 27.80488F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 72.19512F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(983, 615);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(1297, 675);
             this.tableLayoutPanel1.TabIndex = 27;
-            // 
-            // dateTimePickerBirth
-            // 
-            this.dateTimePickerBirth.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dateTimePickerBirth.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.dateTimePickerBirth.Location = new System.Drawing.Point(20, 20);
-            this.dateTimePickerBirth.Margin = new System.Windows.Forms.Padding(20);
-            this.dateTimePickerBirth.Name = "dateTimePickerBirth";
-            this.dateTimePickerBirth.Size = new System.Drawing.Size(321, 38);
-            this.dateTimePickerBirth.TabIndex = 0;
             // 
             // tableLayoutPanel2
             // 
@@ -309,7 +304,7 @@
             this.tableLayoutPanel2.Controls.Add(this.labelWeekDay, 0, 1);
             this.tableLayoutPanel2.Controls.Add(this.label1, 0, 0);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(707, 3);
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(961, 3);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 13;
             this.tableLayoutPanel1.SetRowSpan(this.tableLayoutPanel2, 2);
@@ -326,8 +321,20 @@
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 7.142857F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 7.142857F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 7.142857F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(273, 609);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(347, 669);
             this.tableLayoutPanel2.TabIndex = 27;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label1.Location = new System.Drawing.Point(3, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(341, 51);
+            this.label1.TabIndex = 24;
+            this.label1.Text = "Информация";
+            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // tableLayoutPanel3
             // 
@@ -348,8 +355,20 @@
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 85F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 49F));
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 176F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(361, 609);
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(615, 669);
             this.tableLayoutPanel3.TabIndex = 28;
+            // 
+            // dateTimePickerBirth
+            // 
+            this.dateTimePickerBirth.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dateTimePickerBirth.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.dateTimePickerBirth.Location = new System.Drawing.Point(20, 20);
+            this.dateTimePickerBirth.Margin = new System.Windows.Forms.Padding(20);
+            this.dateTimePickerBirth.Name = "dateTimePickerBirth";
+            this.dateTimePickerBirth.Size = new System.Drawing.Size(575, 38);
+            this.dateTimePickerBirth.TabIndex = 0;
+            this.dateTimePickerBirth.Value = new System.DateTime(2026, 12, 10, 9, 12, 5, 0);
+            this.dateTimePickerBirth.ValueChanged += new System.EventHandler(this.dateTimePickerBirth_ValueChanged);
             // 
             // textBox1
             // 
@@ -359,40 +378,62 @@
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
             this.textBox1.ReadOnly = true;
-            this.textBox1.Size = new System.Drawing.Size(355, 43);
+            this.textBox1.Size = new System.Drawing.Size(609, 43);
             this.textBox1.TabIndex = 3;
-            this.textBox1.Text = "Гороскоп";
+            this.textBox1.Text = " Ваш гороскоп";
             this.textBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
-            // label1
+            // tabControl1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(3, 0);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(267, 46);
-            this.label1.TabIndex = 24;
-            this.label1.Text = "Информация";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.tabControl1.Controls.Add(this.tabPageHoroscope);
+            this.tabControl1.Controls.Add(this.tabPageBiorhythm);
+            this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tabControl1.Location = new System.Drawing.Point(0, 0);
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.Size = new System.Drawing.Size(1311, 707);
+            this.tabControl1.TabIndex = 28;
             // 
-            // pictureBox1
+            // tabPageHoroscope
             // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(-1, -2);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(152, 107);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 26;
-            this.pictureBox1.TabStop = false;
+            this.tabPageHoroscope.Controls.Add(this.tableLayoutPanel1);
+            this.tabPageHoroscope.Location = new System.Drawing.Point(4, 22);
+            this.tabPageHoroscope.Name = "tabPageHoroscope";
+            this.tabPageHoroscope.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageHoroscope.Size = new System.Drawing.Size(1303, 681);
+            this.tabPageHoroscope.TabIndex = 0;
+            this.tabPageHoroscope.Text = "Гороскоп";
+            this.tabPageHoroscope.UseVisualStyleBackColor = true;
+            // 
+            // tabPageBiorhythm
+            // 
+            this.tabPageBiorhythm.Controls.Add(this.webBrowser1);
+            this.tabPageBiorhythm.Location = new System.Drawing.Point(4, 22);
+            this.tabPageBiorhythm.Name = "tabPageBiorhythm";
+            this.tabPageBiorhythm.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPageBiorhythm.Size = new System.Drawing.Size(1303, 681);
+            this.tabPageBiorhythm.TabIndex = 1;
+            this.tabPageBiorhythm.Text = "Биоритмы";
+            this.tabPageBiorhythm.UseVisualStyleBackColor = true;
+            // 
+            // webBrowser1
+            // 
+            this.webBrowser1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.webBrowser1.Location = new System.Drawing.Point(3, 3);
+            this.webBrowser1.MinimumSize = new System.Drawing.Size(20, 20);
+            this.webBrowser1.Name = "webBrowser1";
+            this.webBrowser1.Size = new System.Drawing.Size(1297, 675);
+            this.webBrowser1.TabIndex = 0;
+            this.webBrowser1.Url = new System.Uri("https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%BE%D1%80%D0%B8%D1%82%D0%BC#%D0%A2%D" +
+        "0%B5%D0%BE%D1%80%D0%B8%D1%8F_%C2%AB%D1%82%D1%80%D1%91%D1%85_%D1%80%D0%B8%D1%82%D" +
+        "0%BC%D0%BE%D0%B2%C2%BB", System.UriKind.Absolute);
             // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(983, 615);
-            this.Controls.Add(this.tableLayoutPanel1);
-            this.Controls.Add(this.pictureBox1);
+            this.ClientSize = new System.Drawing.Size(1311, 707);
+            this.Controls.Add(this.tabControl1);
             this.Name = "Form1";
             this.Text = "Гороскоп";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxZodiac)).EndInit();
@@ -402,7 +443,9 @@
             this.tableLayoutPanel2.PerformLayout();
             this.tableLayoutPanel3.ResumeLayout(false);
             this.tableLayoutPanel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.tabControl1.ResumeLayout(false);
+            this.tabPageHoroscope.ResumeLayout(false);
+            this.tabPageBiorhythm.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -431,7 +474,10 @@
         private System.Windows.Forms.DateTimePicker dateTimePickerBirth;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabPage tabPageHoroscope;
+        private System.Windows.Forms.TabPage tabPageBiorhythm;
+        private System.Windows.Forms.WebBrowser webBrowser1;
     }
 }
 

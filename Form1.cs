@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace WinFormHoroscope
 {
@@ -18,6 +19,18 @@ namespace WinFormHoroscope
             dateTimePickerBirth.MaxDate = DateTime.Today;
 
             CalculateHoroscope();
+
+            radioButtonWeekPeriod.Checked = true;
+
+            dateTimePickerFrom.Enabled = false;
+            dateTimePickerTo.Enabled = false;
+
+            checkBoxShowLegend.Checked = true;
+
+            checkBoxPhysChar.Checked = true;
+            checkBoxEmoteChar.Checked = true; 
+            checkBoxIntellegenceChar.Checked = true;
+
             CalculateBiorhythm();
         }
 
@@ -410,17 +423,108 @@ namespace WinFormHoroscope
                 " — " + GetNumberDescription(personalYear);
         }
 
+        // Тригер
+        private void dateTimePickerBirth_ValueChanged(object sender, EventArgs e)
+        {
+            CalculateHoroscope();
+            dateTimePickerBirth2.Value = dateTimePickerBirth.Value;
+        }
+
+        // Биоритмы 
+
+        // "Глоабльные" переменные нужные для постройки графика 
+        private TimeSpan period;
+
+
         /// <summary>
         /// Расчёт биоритмов
         /// </summary>
         private void CalculateBiorhythm()
         {
+            chartBiorythm.Series.Clear();
+            chartBiorythm.ChartAreas.Clear();
+
+            if (checkBoxPhysChar.Checked) 
+            {
+                
+            }
+            if (checkBoxEmoteChar.Checked) 
+            { 
+                
+            }
+            if (checkBoxIntellegenceChar.Checked) 
+            {
+                
+            }
 
         }
 
-        private void dateTimePickerBirth_ValueChanged(object sender, EventArgs e)
+        private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
         {
-            CalculateHoroscope();
+            CalculateBiorhythm();
+            dateTimePickerBirth.Value = dateTimePickerBirth2.Value;
+        }
+
+        private void dateTimePicker2_ValueChanged(object sender, EventArgs e)
+        {
+            CalculateBiorhythm();
+        }
+
+        private void dateTimePicker3_ValueChanged(object sender, EventArgs e)
+        {
+            CalculateBiorhythm();
+        }
+
+        private void radioButton2_CheckedChanged(object sender, EventArgs e)
+        {
+            CalculateBiorhythm();
+        }
+
+        private void radioButton1_CheckedChanged(object sender, EventArgs e)
+        {
+            CalculateBiorhythm();
+        }
+
+        private void checkBox3_CheckedChanged(object sender, EventArgs e)
+        {
+            CalculateBiorhythm();
+        }
+
+        private void checkBox4_CheckedChanged(object sender, EventArgs e)
+        {
+            CalculateBiorhythm();
+        }
+
+        private void checkBox5_CheckedChanged(object sender, EventArgs e)
+        {
+            CalculateBiorhythm();
+        }
+
+        private void radioButton3_CheckedChanged(object sender, EventArgs e)
+        {
+            dateTimePickerFrom.Enabled = radioButtonCustomPeriod.Checked;
+            dateTimePickerTo.Enabled = radioButtonCustomPeriod.Checked;
+            CalculateBiorhythm();
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+            // TODO 3D
+        }
+
+        private void checkBox2_CheckedChanged(object sender, EventArgs e)
+        {
+            foreach (Legend legent in chartBiorythm.Legends)
+            {
+                legent.Enabled = radioButtonCustomPeriod.Checked;
+            }
+
+            // TODO легенда
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            // TODO export
         }
     }
 }

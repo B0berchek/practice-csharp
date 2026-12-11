@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.labelCurrentFull = new System.Windows.Forms.Label();
             this.labelCurrentShort = new System.Windows.Forms.Label();
             this.labelWeekDay = new System.Windows.Forms.Label();
@@ -55,7 +58,32 @@
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPageHoroscope = new System.Windows.Forms.TabPage();
             this.tabPageBiorhythm = new System.Windows.Forms.TabPage();
+            this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
+            this.tableLayoutPanel5 = new System.Windows.Forms.TableLayoutPanel();
+            this.dateTimePickerBirth2 = new System.Windows.Forms.DateTimePicker();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.tableLayoutPanel6 = new System.Windows.Forms.TableLayoutPanel();
+            this.radioButtonWeekPeriod = new System.Windows.Forms.RadioButton();
+            this.label4 = new System.Windows.Forms.Label();
+            this.radioButtonCustomPeriod = new System.Windows.Forms.RadioButton();
+            this.radioButtonMonthPeriod = new System.Windows.Forms.RadioButton();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.dateTimePickerFrom = new System.Windows.Forms.DateTimePicker();
+            this.dateTimePickerTo = new System.Windows.Forms.DateTimePicker();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.tableLayoutPanel8 = new System.Windows.Forms.TableLayoutPanel();
+            this.checkBoxPhysChar = new System.Windows.Forms.CheckBox();
+            this.checkBoxEmoteChar = new System.Windows.Forms.CheckBox();
+            this.checkBoxIntellegenceChar = new System.Windows.Forms.CheckBox();
+            this.button1 = new System.Windows.Forms.Button();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.tableLayoutPanel7 = new System.Windows.Forms.TableLayoutPanel();
+            this.checkBox3DChart = new System.Windows.Forms.CheckBox();
+            this.checkBoxShowLegend = new System.Windows.Forms.CheckBox();
+            this.chartBiorythm = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.webBrowser1 = new System.Windows.Forms.WebBrowser();
+            this.pageSetupDialog1 = new System.Windows.Forms.PageSetupDialog();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxZodiac)).BeginInit();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
@@ -63,6 +91,15 @@
             this.tabControl1.SuspendLayout();
             this.tabPageHoroscope.SuspendLayout();
             this.tabPageBiorhythm.SuspendLayout();
+            this.tableLayoutPanel4.SuspendLayout();
+            this.tableLayoutPanel5.SuspendLayout();
+            this.groupBox1.SuspendLayout();
+            this.tableLayoutPanel6.SuspendLayout();
+            this.groupBox2.SuspendLayout();
+            this.tableLayoutPanel8.SuspendLayout();
+            this.groupBox3.SuspendLayout();
+            this.tableLayoutPanel7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartBiorythm)).BeginInit();
             this.SuspendLayout();
             // 
             // labelCurrentFull
@@ -407,6 +444,7 @@
             // 
             // tabPageBiorhythm
             // 
+            this.tabPageBiorhythm.Controls.Add(this.tableLayoutPanel4);
             this.tabPageBiorhythm.Controls.Add(this.webBrowser1);
             this.tabPageBiorhythm.Location = new System.Drawing.Point(4, 22);
             this.tabPageBiorhythm.Name = "tabPageBiorhythm";
@@ -415,6 +453,324 @@
             this.tabPageBiorhythm.TabIndex = 1;
             this.tabPageBiorhythm.Text = "Биоритмы";
             this.tabPageBiorhythm.UseVisualStyleBackColor = true;
+            // 
+            // tableLayoutPanel4
+            // 
+            this.tableLayoutPanel4.ColumnCount = 2;
+            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 72.70625F));
+            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 27.29375F));
+            this.tableLayoutPanel4.Controls.Add(this.tableLayoutPanel5, 1, 0);
+            this.tableLayoutPanel4.Controls.Add(this.chartBiorythm, 0, 0);
+            this.tableLayoutPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel4.Location = new System.Drawing.Point(3, 3);
+            this.tableLayoutPanel4.Name = "tableLayoutPanel4";
+            this.tableLayoutPanel4.RowCount = 1;
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel4.Size = new System.Drawing.Size(1297, 675);
+            this.tableLayoutPanel4.TabIndex = 1;
+            // 
+            // tableLayoutPanel5
+            // 
+            this.tableLayoutPanel5.ColumnCount = 1;
+            this.tableLayoutPanel5.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel5.Controls.Add(this.dateTimePickerBirth2, 0, 0);
+            this.tableLayoutPanel5.Controls.Add(this.groupBox1, 0, 1);
+            this.tableLayoutPanel5.Controls.Add(this.groupBox2, 0, 3);
+            this.tableLayoutPanel5.Controls.Add(this.button1, 0, 4);
+            this.tableLayoutPanel5.Controls.Add(this.groupBox3, 0, 2);
+            this.tableLayoutPanel5.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel5.Location = new System.Drawing.Point(946, 3);
+            this.tableLayoutPanel5.Name = "tableLayoutPanel5";
+            this.tableLayoutPanel5.RowCount = 5;
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 11.06129F));
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 41.2556F));
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 7.174888F));
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 30.9417F));
+            this.tableLayoutPanel5.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.417041F));
+            this.tableLayoutPanel5.Size = new System.Drawing.Size(348, 669);
+            this.tableLayoutPanel5.TabIndex = 0;
+            // 
+            // dateTimePickerBirth2
+            // 
+            this.dateTimePickerBirth2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dateTimePickerBirth2.Font = new System.Drawing.Font("Microsoft Sans Serif", 20F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.dateTimePickerBirth2.Location = new System.Drawing.Point(20, 20);
+            this.dateTimePickerBirth2.Margin = new System.Windows.Forms.Padding(20);
+            this.dateTimePickerBirth2.Name = "dateTimePickerBirth2";
+            this.dateTimePickerBirth2.Size = new System.Drawing.Size(308, 38);
+            this.dateTimePickerBirth2.TabIndex = 1;
+            this.dateTimePickerBirth2.Value = new System.DateTime(2026, 12, 10, 9, 12, 5, 0);
+            this.dateTimePickerBirth2.ValueChanged += new System.EventHandler(this.dateTimePicker1_ValueChanged);
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.tableLayoutPanel6);
+            this.groupBox1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.groupBox1.Location = new System.Drawing.Point(3, 77);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(342, 270);
+            this.groupBox1.TabIndex = 2;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Период";
+            // 
+            // tableLayoutPanel6
+            // 
+            this.tableLayoutPanel6.ColumnCount = 2;
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel6.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 275F));
+            this.tableLayoutPanel6.Controls.Add(this.label4, 0, 5);
+            this.tableLayoutPanel6.Controls.Add(this.radioButtonCustomPeriod, 0, 2);
+            this.tableLayoutPanel6.Controls.Add(this.radioButtonMonthPeriod, 0, 1);
+            this.tableLayoutPanel6.Controls.Add(this.radioButtonWeekPeriod, 0, 0);
+            this.tableLayoutPanel6.Controls.Add(this.label2, 0, 3);
+            this.tableLayoutPanel6.Controls.Add(this.label3, 0, 4);
+            this.tableLayoutPanel6.Controls.Add(this.dateTimePickerFrom, 1, 4);
+            this.tableLayoutPanel6.Controls.Add(this.dateTimePickerTo, 1, 5);
+            this.tableLayoutPanel6.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel6.Location = new System.Drawing.Point(3, 16);
+            this.tableLayoutPanel6.Name = "tableLayoutPanel6";
+            this.tableLayoutPanel6.RowCount = 6;
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.tableLayoutPanel6.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.tableLayoutPanel6.Size = new System.Drawing.Size(336, 251);
+            this.tableLayoutPanel6.TabIndex = 0;
+            // 
+            // radioButtonWeekPeriod
+            // 
+            this.radioButtonWeekPeriod.AutoSize = true;
+            this.tableLayoutPanel6.SetColumnSpan(this.radioButtonWeekPeriod, 2);
+            this.radioButtonWeekPeriod.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.radioButtonWeekPeriod.Location = new System.Drawing.Point(3, 3);
+            this.radioButtonWeekPeriod.Name = "radioButtonWeekPeriod";
+            this.radioButtonWeekPeriod.Size = new System.Drawing.Size(330, 35);
+            this.radioButtonWeekPeriod.TabIndex = 0;
+            this.radioButtonWeekPeriod.TabStop = true;
+            this.radioButtonWeekPeriod.Text = "Неделя";
+            this.radioButtonWeekPeriod.UseVisualStyleBackColor = true;
+            this.radioButtonWeekPeriod.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label4.Location = new System.Drawing.Point(3, 205);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(55, 46);
+            this.label4.TabIndex = 5;
+            this.label4.Text = "До";
+            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // radioButtonCustomPeriod
+            // 
+            this.radioButtonCustomPeriod.AutoSize = true;
+            this.tableLayoutPanel6.SetColumnSpan(this.radioButtonCustomPeriod, 2);
+            this.radioButtonCustomPeriod.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.radioButtonCustomPeriod.Location = new System.Drawing.Point(3, 85);
+            this.radioButtonCustomPeriod.Name = "radioButtonCustomPeriod";
+            this.radioButtonCustomPeriod.Size = new System.Drawing.Size(330, 35);
+            this.radioButtonCustomPeriod.TabIndex = 2;
+            this.radioButtonCustomPeriod.TabStop = true;
+            this.radioButtonCustomPeriod.Text = "Выбрать свой период";
+            this.radioButtonCustomPeriod.UseVisualStyleBackColor = true;
+            this.radioButtonCustomPeriod.CheckedChanged += new System.EventHandler(this.radioButton3_CheckedChanged);
+            // 
+            // radioButtonMonthPeriod
+            // 
+            this.radioButtonMonthPeriod.AutoSize = true;
+            this.tableLayoutPanel6.SetColumnSpan(this.radioButtonMonthPeriod, 2);
+            this.radioButtonMonthPeriod.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.radioButtonMonthPeriod.Location = new System.Drawing.Point(3, 44);
+            this.radioButtonMonthPeriod.Name = "radioButtonMonthPeriod";
+            this.radioButtonMonthPeriod.Size = new System.Drawing.Size(330, 35);
+            this.radioButtonMonthPeriod.TabIndex = 1;
+            this.radioButtonMonthPeriod.TabStop = true;
+            this.radioButtonMonthPeriod.Text = "Месяц";
+            this.radioButtonMonthPeriod.UseVisualStyleBackColor = true;
+            this.radioButtonMonthPeriod.CheckedChanged += new System.EventHandler(this.radioButton2_CheckedChanged);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.tableLayoutPanel6.SetColumnSpan(this.label2, 2);
+            this.label2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label2.Location = new System.Drawing.Point(3, 123);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(330, 41);
+            this.label2.TabIndex = 3;
+            this.label2.Text = "Свой период";
+            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.label3.Location = new System.Drawing.Point(3, 164);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(55, 41);
+            this.label3.TabIndex = 4;
+            this.label3.Text = "От";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // dateTimePickerFrom
+            // 
+            this.dateTimePickerFrom.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dateTimePickerFrom.Location = new System.Drawing.Point(64, 167);
+            this.dateTimePickerFrom.Name = "dateTimePickerFrom";
+            this.dateTimePickerFrom.Size = new System.Drawing.Size(269, 20);
+            this.dateTimePickerFrom.TabIndex = 6;
+            this.dateTimePickerFrom.ValueChanged += new System.EventHandler(this.dateTimePicker2_ValueChanged);
+            // 
+            // dateTimePickerTo
+            // 
+            this.dateTimePickerTo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dateTimePickerTo.Location = new System.Drawing.Point(64, 208);
+            this.dateTimePickerTo.Name = "dateTimePickerTo";
+            this.dateTimePickerTo.Size = new System.Drawing.Size(269, 20);
+            this.dateTimePickerTo.TabIndex = 7;
+            this.dateTimePickerTo.ValueChanged += new System.EventHandler(this.dateTimePicker3_ValueChanged);
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.Controls.Add(this.tableLayoutPanel8);
+            this.groupBox2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.groupBox2.Location = new System.Drawing.Point(3, 401);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(342, 201);
+            this.groupBox2.TabIndex = 3;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Характеристика";
+            // 
+            // tableLayoutPanel8
+            // 
+            this.tableLayoutPanel8.ColumnCount = 1;
+            this.tableLayoutPanel8.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel8.Controls.Add(this.checkBoxPhysChar, 0, 0);
+            this.tableLayoutPanel8.Controls.Add(this.checkBoxEmoteChar, 0, 1);
+            this.tableLayoutPanel8.Controls.Add(this.checkBoxIntellegenceChar, 0, 2);
+            this.tableLayoutPanel8.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel8.Location = new System.Drawing.Point(3, 16);
+            this.tableLayoutPanel8.Name = "tableLayoutPanel8";
+            this.tableLayoutPanel8.RowCount = 3;
+            this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel8.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
+            this.tableLayoutPanel8.Size = new System.Drawing.Size(336, 182);
+            this.tableLayoutPanel8.TabIndex = 0;
+            // 
+            // checkBoxPhysChar
+            // 
+            this.checkBoxPhysChar.AutoSize = true;
+            this.checkBoxPhysChar.Location = new System.Drawing.Point(3, 3);
+            this.checkBoxPhysChar.Name = "checkBoxPhysChar";
+            this.checkBoxPhysChar.Size = new System.Drawing.Size(89, 17);
+            this.checkBoxPhysChar.TabIndex = 0;
+            this.checkBoxPhysChar.Text = "Физичечкие";
+            this.checkBoxPhysChar.UseVisualStyleBackColor = true;
+            this.checkBoxPhysChar.CheckedChanged += new System.EventHandler(this.checkBox3_CheckedChanged);
+            // 
+            // checkBoxEmoteChar
+            // 
+            this.checkBoxEmoteChar.AutoSize = true;
+            this.checkBoxEmoteChar.Location = new System.Drawing.Point(3, 63);
+            this.checkBoxEmoteChar.Name = "checkBoxEmoteChar";
+            this.checkBoxEmoteChar.Size = new System.Drawing.Size(109, 17);
+            this.checkBoxEmoteChar.TabIndex = 1;
+            this.checkBoxEmoteChar.Text = "Эмоциональные";
+            this.checkBoxEmoteChar.UseVisualStyleBackColor = true;
+            this.checkBoxEmoteChar.CheckedChanged += new System.EventHandler(this.checkBox4_CheckedChanged);
+            // 
+            // checkBoxIntellegenceChar
+            // 
+            this.checkBoxIntellegenceChar.AutoSize = true;
+            this.checkBoxIntellegenceChar.Location = new System.Drawing.Point(3, 123);
+            this.checkBoxIntellegenceChar.Name = "checkBoxIntellegenceChar";
+            this.checkBoxIntellegenceChar.Size = new System.Drawing.Size(117, 17);
+            this.checkBoxIntellegenceChar.TabIndex = 2;
+            this.checkBoxIntellegenceChar.Text = "Интелектуальные";
+            this.checkBoxIntellegenceChar.UseVisualStyleBackColor = true;
+            this.checkBoxIntellegenceChar.CheckedChanged += new System.EventHandler(this.checkBox5_CheckedChanged);
+            // 
+            // button1
+            // 
+            this.button1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.button1.Location = new System.Drawing.Point(3, 608);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(342, 58);
+            this.button1.TabIndex = 5;
+            this.button1.Text = "Сохранить анализ";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // groupBox3
+            // 
+            this.groupBox3.Controls.Add(this.tableLayoutPanel7);
+            this.groupBox3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.groupBox3.Location = new System.Drawing.Point(3, 353);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(342, 42);
+            this.groupBox3.TabIndex = 6;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "Параметры отображения";
+            // 
+            // tableLayoutPanel7
+            // 
+            this.tableLayoutPanel7.ColumnCount = 2;
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel7.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel7.Controls.Add(this.checkBox3DChart, 0, 0);
+            this.tableLayoutPanel7.Controls.Add(this.checkBoxShowLegend, 1, 0);
+            this.tableLayoutPanel7.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel7.Location = new System.Drawing.Point(3, 16);
+            this.tableLayoutPanel7.Name = "tableLayoutPanel7";
+            this.tableLayoutPanel7.RowCount = 1;
+            this.tableLayoutPanel7.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel7.Size = new System.Drawing.Size(336, 23);
+            this.tableLayoutPanel7.TabIndex = 0;
+            // 
+            // checkBox3DChart
+            // 
+            this.checkBox3DChart.AutoSize = true;
+            this.checkBox3DChart.Location = new System.Drawing.Point(3, 3);
+            this.checkBox3DChart.Name = "checkBox3DChart";
+            this.checkBox3DChart.Size = new System.Drawing.Size(81, 17);
+            this.checkBox3DChart.TabIndex = 0;
+            this.checkBox3DChart.Text = "3D График";
+            this.checkBox3DChart.UseVisualStyleBackColor = true;
+            this.checkBox3DChart.CheckedChanged += new System.EventHandler(this.checkBox1_CheckedChanged);
+            // 
+            // checkBoxShowLegend
+            // 
+            this.checkBoxShowLegend.AutoSize = true;
+            this.checkBoxShowLegend.Location = new System.Drawing.Point(171, 3);
+            this.checkBoxShowLegend.Name = "checkBoxShowLegend";
+            this.checkBoxShowLegend.Size = new System.Drawing.Size(129, 17);
+            this.checkBoxShowLegend.TabIndex = 1;
+            this.checkBoxShowLegend.Text = "Отобразить легенду";
+            this.checkBoxShowLegend.UseVisualStyleBackColor = true;
+            this.checkBoxShowLegend.CheckedChanged += new System.EventHandler(this.checkBox2_CheckedChanged);
+            // 
+            // chartBiorythm
+            // 
+            chartArea2.Name = "ChartArea1";
+            this.chartBiorythm.ChartAreas.Add(chartArea2);
+            this.chartBiorythm.Dock = System.Windows.Forms.DockStyle.Fill;
+            legend2.Name = "Legend1";
+            this.chartBiorythm.Legends.Add(legend2);
+            this.chartBiorythm.Location = new System.Drawing.Point(3, 3);
+            this.chartBiorythm.Name = "chartBiorythm";
+            series2.BorderWidth = 3;
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            this.chartBiorythm.Series.Add(series2);
+            this.chartBiorythm.Size = new System.Drawing.Size(937, 669);
+            this.chartBiorythm.TabIndex = 1;
+            this.chartBiorythm.Text = "chart1";
             // 
             // webBrowser1
             // 
@@ -446,6 +802,18 @@
             this.tabControl1.ResumeLayout(false);
             this.tabPageHoroscope.ResumeLayout(false);
             this.tabPageBiorhythm.ResumeLayout(false);
+            this.tableLayoutPanel4.ResumeLayout(false);
+            this.tableLayoutPanel5.ResumeLayout(false);
+            this.groupBox1.ResumeLayout(false);
+            this.tableLayoutPanel6.ResumeLayout(false);
+            this.tableLayoutPanel6.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.tableLayoutPanel8.ResumeLayout(false);
+            this.tableLayoutPanel8.PerformLayout();
+            this.groupBox3.ResumeLayout(false);
+            this.tableLayoutPanel7.ResumeLayout(false);
+            this.tableLayoutPanel7.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartBiorythm)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -478,6 +846,31 @@
         private System.Windows.Forms.TabPage tabPageHoroscope;
         private System.Windows.Forms.TabPage tabPageBiorhythm;
         private System.Windows.Forms.WebBrowser webBrowser1;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel5;
+        private System.Windows.Forms.DateTimePicker dateTimePickerBirth2;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.DataVisualization.Charting.Chart chartBiorythm;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel6;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.RadioButton radioButtonCustomPeriod;
+        private System.Windows.Forms.RadioButton radioButtonMonthPeriod;
+        private System.Windows.Forms.RadioButton radioButtonWeekPeriod;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.DateTimePicker dateTimePickerFrom;
+        private System.Windows.Forms.DateTimePicker dateTimePickerTo;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel8;
+        private System.Windows.Forms.CheckBox checkBoxPhysChar;
+        private System.Windows.Forms.CheckBox checkBoxEmoteChar;
+        private System.Windows.Forms.CheckBox checkBoxIntellegenceChar;
+        private System.Windows.Forms.GroupBox groupBox3;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel7;
+        private System.Windows.Forms.CheckBox checkBox3DChart;
+        private System.Windows.Forms.CheckBox checkBoxShowLegend;
+        private System.Windows.Forms.PageSetupDialog pageSetupDialog1;
     }
 }
 

@@ -464,14 +464,70 @@ namespace WinFormHoroscope
             }
 
 
-            double mod = 0.1;
+            int period = (dateTimePickerBirth2.Value - DateTime.Today).Days;
 
             for (int i = 0; i <= GetAmountDays(); i++)
             {
-                chartBiorythm.Series[0].Points.AddXY(i, Math.Sin(i * mod + 0));
-                chartBiorythm.Series[1].Points.AddXY(i, Math.Sin(i * mod + 1));
-                chartBiorythm.Series[2].Points.AddXY(i, Math.Sin(i * mod + 2));
+                int K = period + i;
+                chartBiorythm.Series[0].Points.AddXY(i, Math.Sin((2 * Math.PI * K) / 23));
+                chartBiorythm.Series[1].Points.AddXY(i, Math.Sin((2 * Math.PI * K) / 28));
+                chartBiorythm.Series[2].Points.AddXY(i, Math.Sin((2 * Math.PI * K) / 33));
             }
+        }
+
+        private void DocsBiorhythm(String filePath)
+        {
+            int period = (dateTimePickerBirth2.Value - DateTime.Today).Days;
+
+            StringBuilder sb = new StringBuilder();
+
+            for (int i = 0; i <= GetAmountDays(); i++)
+            {
+                sb.AppendLine(DateTime.Today.AddDays(i).ToString());
+
+                int K = period + i;
+
+                if (Math.Sin((2 * Math.PI * K) / 23) > 0.5)
+                {
+                    sb.AppendLine("Физическии - благоприятно");
+                } 
+                else if (Math.Sin((2 * Math.PI * K) / 23) < 0.5)
+                {
+                    sb.AppendLine("Физическии - неблагоприятно");
+                } 
+                else
+                {
+                    sb.AppendLine("Физическии - нейтрально");
+                }
+
+                if (Math.Sin((2 * Math.PI * K) / 28) > 0.5)
+                {
+                    sb.AppendLine("Эмоционально - благоприятно");
+                }
+                else if (Math.Sin((2 * Math.PI * K) / 28) < 0.5)
+                {
+                    sb.AppendLine("Эмоционально - неблагоприятно");
+                }
+                else
+                {
+                    sb.AppendLine("Эмоционально - нейтрально");
+                }
+
+                if (Math.Sin((2 * Math.PI * K) / 33) > 0.5)
+                {
+                    sb.AppendLine("Интелектуально - благоприятно");
+                }
+                else if (Math.Sin((2 * Math.PI * K) / 33) < 0.5)
+                {
+                    sb.AppendLine("Интелектуально - неблагоприятно");
+                }
+                else
+                {
+                    sb.AppendLine("Интелектуально - нейтрально");
+                }
+            }
+
+            File.WriteAllText(filePath, sb.ToString());
         }
 
         private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
@@ -540,7 +596,37 @@ namespace WinFormHoroscope
 
         private void button1_Click(object sender, EventArgs e)
         {
-            // TODO export
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            
+            saveFileDialog.Title = "Сохранить отчёт как...";
+
+            saveFileDialog.Filter = "Текстовый файл (*.txt)|*.txt|Картинка (*.png)|*.png";
+
+            saveFileDialog.FilterIndex = 1;
+
+            saveFileDialog.FileName = "Отчёт биоритмов";
+
+            saveFileDialog.AddExtension = true;
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                string filePath = saveFileDialog.FileName;
+                switch (saveFileDialog.FilterIndex)
+                {
+                    case 1: // .txt
+                        DocsBiorhythm(filePath);
+                        break;
+                    case 2: // .png
+                        chartBiorythm.SaveImage(filePath, ChartImageFormat.Png);
+                        break;
+                    default: // .png
+                        chartBiorythm.SaveImage(filePath, ChartImageFormat.Png);
+                        break;
+                }
+
+                MessageBox.Show("Файл успешно сохранен!", "Готово", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            
         }
     }
 }

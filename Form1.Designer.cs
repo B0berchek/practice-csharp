@@ -29,9 +29,11 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.labelCurrentFull = new System.Windows.Forms.Label();
             this.labelCurrentShort = new System.Windows.Forms.Label();
             this.labelWeekDay = new System.Windows.Forms.Label();
@@ -63,10 +65,10 @@
             this.dateTimePickerBirth2 = new System.Windows.Forms.DateTimePicker();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel6 = new System.Windows.Forms.TableLayoutPanel();
-            this.radioButtonWeekPeriod = new System.Windows.Forms.RadioButton();
             this.label4 = new System.Windows.Forms.Label();
             this.radioButtonCustomPeriod = new System.Windows.Forms.RadioButton();
             this.radioButtonMonthPeriod = new System.Windows.Forms.RadioButton();
+            this.radioButtonWeekPeriod = new System.Windows.Forms.RadioButton();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.dateTimePickerFrom = new System.Windows.Forms.DateTimePicker();
@@ -539,20 +541,6 @@
             this.tableLayoutPanel6.Size = new System.Drawing.Size(336, 251);
             this.tableLayoutPanel6.TabIndex = 0;
             // 
-            // radioButtonWeekPeriod
-            // 
-            this.radioButtonWeekPeriod.AutoSize = true;
-            this.tableLayoutPanel6.SetColumnSpan(this.radioButtonWeekPeriod, 2);
-            this.radioButtonWeekPeriod.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.radioButtonWeekPeriod.Location = new System.Drawing.Point(3, 3);
-            this.radioButtonWeekPeriod.Name = "radioButtonWeekPeriod";
-            this.radioButtonWeekPeriod.Size = new System.Drawing.Size(330, 35);
-            this.radioButtonWeekPeriod.TabIndex = 0;
-            this.radioButtonWeekPeriod.TabStop = true;
-            this.radioButtonWeekPeriod.Text = "Неделя";
-            this.radioButtonWeekPeriod.UseVisualStyleBackColor = true;
-            this.radioButtonWeekPeriod.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
-            // 
             // label4
             // 
             this.label4.AutoSize = true;
@@ -591,6 +579,20 @@
             this.radioButtonMonthPeriod.Text = "Месяц";
             this.radioButtonMonthPeriod.UseVisualStyleBackColor = true;
             this.radioButtonMonthPeriod.CheckedChanged += new System.EventHandler(this.radioButton2_CheckedChanged);
+            // 
+            // radioButtonWeekPeriod
+            // 
+            this.radioButtonWeekPeriod.AutoSize = true;
+            this.tableLayoutPanel6.SetColumnSpan(this.radioButtonWeekPeriod, 2);
+            this.radioButtonWeekPeriod.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.radioButtonWeekPeriod.Location = new System.Drawing.Point(3, 3);
+            this.radioButtonWeekPeriod.Name = "radioButtonWeekPeriod";
+            this.radioButtonWeekPeriod.Size = new System.Drawing.Size(330, 35);
+            this.radioButtonWeekPeriod.TabIndex = 0;
+            this.radioButtonWeekPeriod.TabStop = true;
+            this.radioButtonWeekPeriod.Text = "Неделя";
+            this.radioButtonWeekPeriod.UseVisualStyleBackColor = true;
+            this.radioButtonWeekPeriod.CheckedChanged += new System.EventHandler(this.radioButton1_CheckedChanged);
             // 
             // label2
             // 
@@ -755,19 +757,33 @@
             // 
             // chartBiorythm
             // 
-            chartArea2.Name = "ChartArea1";
-            this.chartBiorythm.ChartAreas.Add(chartArea2);
+            chartArea1.AxisX.IsMarginVisible = false;
+            chartArea1.Name = "ChartArea1";
+            this.chartBiorythm.ChartAreas.Add(chartArea1);
             this.chartBiorythm.Dock = System.Windows.Forms.DockStyle.Fill;
-            legend2.Name = "Legend1";
-            this.chartBiorythm.Legends.Add(legend2);
+            legend1.Name = "Legend1";
+            this.chartBiorythm.Legends.Add(legend1);
             this.chartBiorythm.Location = new System.Drawing.Point(3, 3);
             this.chartBiorythm.Name = "chartBiorythm";
+            series1.BorderWidth = 3;
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series1.Legend = "Legend1";
+            series1.Name = "Физическое состояние";
+            series1.YValuesPerPoint = 2;
             series2.BorderWidth = 3;
             series2.ChartArea = "ChartArea1";
             series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
             series2.Legend = "Legend1";
-            series2.Name = "Series1";
+            series2.Name = "Эмоциональоне состояние";
+            series3.BorderWidth = 3;
+            series3.ChartArea = "ChartArea1";
+            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series3.Legend = "Legend1";
+            series3.Name = "Интелектуальное состояние";
+            this.chartBiorythm.Series.Add(series1);
             this.chartBiorythm.Series.Add(series2);
+            this.chartBiorythm.Series.Add(series3);
             this.chartBiorythm.Size = new System.Drawing.Size(937, 669);
             this.chartBiorythm.TabIndex = 1;
             this.chartBiorythm.Text = "chart1";

@@ -5,6 +5,8 @@ using System.IO;
 using System.Text;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ProgressBar;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Tab;
 
 namespace WinFormHoroscope
 {
@@ -17,6 +19,7 @@ namespace WinFormHoroscope
             InitializeComponent();
 
             dateTimePickerBirth.MaxDate = DateTime.Today;
+            dateTimePickerBirth.Value = DateTime.Today;
 
             CalculateHoroscope();
 
@@ -30,6 +33,8 @@ namespace WinFormHoroscope
             checkBoxPhysChar.Checked = true;
             checkBoxEmoteChar.Checked = true; 
             checkBoxIntellegenceChar.Checked = true;
+
+            //chartBiorythm.ChartAreas[0].AxisX.IsMarginVisible = false;
 
             CalculateBiorhythm();
         }
@@ -432,8 +437,20 @@ namespace WinFormHoroscope
 
         // Биоритмы 
 
-        // "Глоабльные" переменные нужные для постройки графика 
-        private TimeSpan period;
+        private int GetAmountDays()
+        {
+            if (radioButtonWeekPeriod.Checked)
+            {
+                return 7;
+            }
+
+            if (radioButtonMonthPeriod.Checked)
+            {
+                return 30;
+            }
+
+            return (dateTimePickerTo.Value - dateTimePickerFrom.Value).Days;
+        }
 
 
         /// <summary>
@@ -441,22 +458,20 @@ namespace WinFormHoroscope
         /// </summary>
         private void CalculateBiorhythm()
         {
-            chartBiorythm.Series.Clear();
-            chartBiorythm.ChartAreas.Clear();
-
-            if (checkBoxPhysChar.Checked) 
+            foreach (var series in chartBiorythm.Series)
             {
-                
-            }
-            if (checkBoxEmoteChar.Checked) 
-            { 
-                
-            }
-            if (checkBoxIntellegenceChar.Checked) 
-            {
-                
+                series.Points.Clear();
             }
 
+
+            double mod = 0.1;
+
+            for (int i = 0; i <= GetAmountDays(); i++)
+            {
+                chartBiorythm.Series[0].Points.AddXY(i, Math.Sin(i * mod + 0));
+                chartBiorythm.Series[1].Points.AddXY(i, Math.Sin(i * mod + 1));
+                chartBiorythm.Series[2].Points.AddXY(i, Math.Sin(i * mod + 2));
+            }
         }
 
         private void dateTimePicker1_ValueChanged(object sender, EventArgs e)
@@ -487,17 +502,17 @@ namespace WinFormHoroscope
 
         private void checkBox3_CheckedChanged(object sender, EventArgs e)
         {
-            CalculateBiorhythm();
+            chartBiorythm.Series[0].Enabled = checkBoxPhysChar.Checked;
         }
 
         private void checkBox4_CheckedChanged(object sender, EventArgs e)
         {
-            CalculateBiorhythm();
+            chartBiorythm.Series[1].Enabled = checkBoxEmoteChar.Checked;
         }
 
         private void checkBox5_CheckedChanged(object sender, EventArgs e)
         {
-            CalculateBiorhythm();
+            chartBiorythm.Series[2].Enabled = checkBoxIntellegenceChar.Checked;
         }
 
         private void radioButton3_CheckedChanged(object sender, EventArgs e)
@@ -509,17 +524,18 @@ namespace WinFormHoroscope
 
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
-            // TODO 3D
+            foreach (var area in chartBiorythm.ChartAreas)
+            {
+                area.Area3DStyle.Enable3D = checkBox3DChart.Checked;
+            }
         }
 
         private void checkBox2_CheckedChanged(object sender, EventArgs e)
         {
             foreach (Legend legent in chartBiorythm.Legends)
             {
-                legent.Enabled = radioButtonCustomPeriod.Checked;
+                legent.Enabled = checkBoxShowLegend.Checked;
             }
-
-            // TODO легенда
         }
 
         private void button1_Click(object sender, EventArgs e)

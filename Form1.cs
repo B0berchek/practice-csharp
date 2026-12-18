@@ -19,7 +19,7 @@ namespace WinFormCalculator
             if (Result_lable.Text != "")
             {
                 result = Convert.ToDouble(Result_lable.Text);
-            } 
+            }
             double input = Convert.ToDouble(Input_label.Text);
 
             if (OP_label.Text == "/" && input == 0)
@@ -130,6 +130,29 @@ namespace WinFormCalculator
         private void MEM_SUBTRACT_Button(object sender, EventArgs e)
         {
             MEM -= Convert.ToDouble(Input_label.Text);
+        }
+
+        private void FUNC_Button(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Pi_Button(object sender, EventArgs e)
+        {
+            Input_label.Text = "3.1415";
+        }
+
+        private void POWER_Button(object sender, EventArgs e)
+        {
+
+        }
+
+        // Синхронизация 2 вкладок
+        private void Change_lable(object sender, EventArgs e)
+        {
+            Result_label_2.Text = Result_lable.Text;
+            Input_label_2.Text = Input_label.Text;
+            OP_label_2.Text = OP_label.Text;
         }
     }
 }

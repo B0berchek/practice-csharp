@@ -34,9 +34,10 @@ namespace WinFormCalculator
                 "-" => result - input,
                 "*" => result * input,
                 "/" => result / input,
+                "^" => Math.Pow(result, input),
             };
 
-            Result_lable.Text = result.ToString();
+            Result_lable.Text = Math.Round(result, 14).ToString();
             Input_label.Text = "0";
         }
 
@@ -54,7 +55,7 @@ namespace WinFormCalculator
 
         private void OP_Button(dynamic sender, EventArgs e)
         {
-            OP_label.Text = sender.Text;
+            OP_label.Text = sender.Tag;
 
             if (Result_lable.Text != "")
             {
@@ -134,17 +135,82 @@ namespace WinFormCalculator
 
         private void FUNC_Button(object sender, EventArgs e)
         {
+            double input = Convert.ToDouble(Input_label.Text);
+            double result = 0;
 
+            Button function = ((Button)sender);
+
+            switch (function.Tag)
+            {
+                case "power2":
+                    result = Math.Pow(input, 2);
+                    break;
+                case "sin":
+                    result = Math.Sin(input * Math.PI / 180);
+                    break;
+                case "cos":
+                    result = Math.Cos(input * Math.PI / 180);
+                    break;
+                case "tg":
+                    double eps = 1e-9;
+                    if (Math.Abs(Math.Cos(input * Math.PI / 180)) < eps)
+                    {
+                        MessageBox.Show($"Нельзя посчитать тангенс от {input} градусов", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
+                    result = Math.Tan(input * Math.PI / 180);
+                    break;
+                case "fact":
+                    int n = Convert.ToInt32(Input_label.Text);
+
+                    result = 1;
+
+                    for (int i = 1; i <= n; i++)
+                    {
+                        result *= i;
+                    }
+
+                    if (Double.IsInfinity(result))
+                    {
+                        MessageBox.Show($"Факториал от {n} не поддерживается", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                    break;
+                case "ln":
+                    if (input == 0)
+                    {
+                        MessageBox.Show("Нельзя посчитать натуральный логарифм от 0", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                    result = Math.Log(input);
+                    break;
+                case "lg":
+                    if (input == 0)
+                    {
+                        MessageBox.Show("Нельзя посчитать десятичный логарифм от 0", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                    result = Math.Log10(input);
+                    break;
+                case "sqrt":
+                    if (input < 0)
+                    {
+                        MessageBox.Show("Нельзя посчитать корень из отрицательного числа", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
+                    result = Math.Sqrt(input);
+                    break;
+            }
+
+            Result_lable.Text = Math.Round(result, 14).ToString();
+            Input_label.Text = "0";
         }
 
         private void Pi_Button(object sender, EventArgs e)
         {
-            Input_label.Text = "3.1415";
-        }
-
-        private void POWER_Button(object sender, EventArgs e)
-        {
-
+            Input_label.Text = 3.1415.ToString();
         }
 
         // Синхронизация 2 вкладок

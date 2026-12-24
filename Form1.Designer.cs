@@ -60,11 +60,13 @@
             this.timerStartPauseButton = new System.Windows.Forms.Button();
             this.timerResetButton = new System.Windows.Forms.Button();
             this.alarmPage = new System.Windows.Forms.TabPage();
+            this.label1 = new System.Windows.Forms.Label();
             this.alarmTimePicker = new System.Windows.Forms.DateTimePicker();
             this.alarmSoundBox = new System.Windows.Forms.ComboBox();
             this.alarmStatusLabel = new System.Windows.Forms.Label();
             this.alarmSetButton = new System.Windows.Forms.Button();
             this.alarmCancelButton = new System.Windows.Forms.Button();
+            this.label2 = new System.Windows.Forms.Label();
             this.tabs.SuspendLayout();
             this.stopwatchPage.SuspendLayout();
             this.timerPage.SuspendLayout();
@@ -143,7 +145,7 @@
             this.lapButton.Name = "lapButton";
             this.lapButton.Size = new System.Drawing.Size(125, 42);
             this.lapButton.TabIndex = 3;
-            this.lapButton.Text = "Фиксация";
+            this.lapButton.Text = "Флажок";
             this.lapButton.UseVisualStyleBackColor = true;
             this.lapButton.Click += new System.EventHandler(this.LapButton_Click);
             // 
@@ -204,9 +206,9 @@
             // 
             this.timerDisplay.Font = new System.Drawing.Font("Impact", 60F);
             this.timerDisplay.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(45)))), ((int)(((byte)(52)))));
-            this.timerDisplay.Location = new System.Drawing.Point(25, 18);
+            this.timerDisplay.Location = new System.Drawing.Point(21, 18);
             this.timerDisplay.Name = "timerDisplay";
-            this.timerDisplay.Size = new System.Drawing.Size(550, 157);
+            this.timerDisplay.Size = new System.Drawing.Size(570, 157);
             this.timerDisplay.TabIndex = 0;
             this.timerDisplay.Text = "00:00";
             this.timerDisplay.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -214,50 +216,53 @@
             // timerMinutesLabel
             // 
             this.timerMinutesLabel.AutoSize = true;
-            this.timerMinutesLabel.Location = new System.Drawing.Point(175, 175);
+            this.timerMinutesLabel.Font = new System.Drawing.Font("Impact", 20F);
+            this.timerMinutesLabel.Location = new System.Drawing.Point(95, 168);
             this.timerMinutesLabel.Name = "timerMinutesLabel";
-            this.timerMinutesLabel.Size = new System.Drawing.Size(65, 20);
+            this.timerMinutesLabel.Size = new System.Drawing.Size(108, 34);
             this.timerMinutesLabel.TabIndex = 1;
             this.timerMinutesLabel.Text = "Минуты";
             // 
             // timerMinutes
             // 
-            this.timerMinutes.Location = new System.Drawing.Point(165, 205);
+            this.timerMinutes.Location = new System.Drawing.Point(42, 205);
             this.timerMinutes.Maximum = new decimal(new int[] {
             999,
             0,
             0,
             0});
             this.timerMinutes.Name = "timerMinutes";
-            this.timerMinutes.Size = new System.Drawing.Size(90, 27);
+            this.timerMinutes.Size = new System.Drawing.Size(219, 27);
             this.timerMinutes.TabIndex = 2;
             // 
             // timerSecondsLabel
             // 
             this.timerSecondsLabel.AutoSize = true;
-            this.timerSecondsLabel.Location = new System.Drawing.Point(365, 175);
+            this.timerSecondsLabel.Font = new System.Drawing.Font("Impact", 20F);
+            this.timerSecondsLabel.Location = new System.Drawing.Point(403, 168);
             this.timerSecondsLabel.Name = "timerSecondsLabel";
-            this.timerSecondsLabel.Size = new System.Drawing.Size(73, 20);
+            this.timerSecondsLabel.Size = new System.Drawing.Size(122, 34);
             this.timerSecondsLabel.TabIndex = 3;
             this.timerSecondsLabel.Text = "Секунды";
             // 
             // timerSeconds
             // 
-            this.timerSeconds.Location = new System.Drawing.Point(355, 205);
+            this.timerSeconds.Location = new System.Drawing.Point(357, 205);
             this.timerSeconds.Maximum = new decimal(new int[] {
             59,
             0,
             0,
             0});
             this.timerSeconds.Name = "timerSeconds";
-            this.timerSeconds.Size = new System.Drawing.Size(90, 27);
+            this.timerSeconds.Size = new System.Drawing.Size(218, 27);
             this.timerSeconds.TabIndex = 4;
             // 
             // timerStartPauseButton
             // 
-            this.timerStartPauseButton.Location = new System.Drawing.Point(165, 275);
+            this.timerStartPauseButton.Font = new System.Drawing.Font("Impact", 25F);
+            this.timerStartPauseButton.Location = new System.Drawing.Point(21, 304);
             this.timerStartPauseButton.Name = "timerStartPauseButton";
-            this.timerStartPauseButton.Size = new System.Drawing.Size(130, 45);
+            this.timerStartPauseButton.Size = new System.Drawing.Size(274, 115);
             this.timerStartPauseButton.TabIndex = 5;
             this.timerStartPauseButton.Text = "Старт";
             this.timerStartPauseButton.UseVisualStyleBackColor = true;
@@ -265,9 +270,10 @@
             // 
             // timerResetButton
             // 
-            this.timerResetButton.Location = new System.Drawing.Point(325, 275);
+            this.timerResetButton.Font = new System.Drawing.Font("Impact", 25F);
+            this.timerResetButton.Location = new System.Drawing.Point(324, 304);
             this.timerResetButton.Name = "timerResetButton";
-            this.timerResetButton.Size = new System.Drawing.Size(130, 45);
+            this.timerResetButton.Size = new System.Drawing.Size(267, 115);
             this.timerResetButton.TabIndex = 6;
             this.timerResetButton.Text = "Сброс";
             this.timerResetButton.UseVisualStyleBackColor = true;
@@ -276,6 +282,8 @@
             // alarmPage
             // 
             this.alarmPage.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(248)))));
+            this.alarmPage.Controls.Add(this.label2);
+            this.alarmPage.Controls.Add(this.label1);
             this.alarmPage.Controls.Add(this.alarmTimePicker);
             this.alarmPage.Controls.Add(this.alarmSoundBox);
             this.alarmPage.Controls.Add(this.alarmStatusLabel);
@@ -288,10 +296,20 @@
             this.alarmPage.TabIndex = 2;
             this.alarmPage.Text = "Будильник";
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Impact", 25F);
+            this.label1.Location = new System.Drawing.Point(182, 26);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(248, 42);
+            this.label1.TabIndex = 5;
+            this.label1.Text = "Выбрать время";
+            // 
             // alarmTimePicker
             // 
             this.alarmTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Time;
-            this.alarmTimePicker.Location = new System.Drawing.Point(180, 100);
+            this.alarmTimePicker.Location = new System.Drawing.Point(180, 71);
             this.alarmTimePicker.Name = "alarmTimePicker";
             this.alarmTimePicker.ShowUpDown = true;
             this.alarmTimePicker.Size = new System.Drawing.Size(250, 27);
@@ -307,19 +325,21 @@
             // 
             // alarmStatusLabel
             // 
+            this.alarmStatusLabel.Font = new System.Drawing.Font("Impact", 20F);
             this.alarmStatusLabel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(75)))), ((int)(((byte)(85)))), ((int)(((byte)(92)))));
-            this.alarmStatusLabel.Location = new System.Drawing.Point(70, 225);
+            this.alarmStatusLabel.Location = new System.Drawing.Point(75, 214);
             this.alarmStatusLabel.Name = "alarmStatusLabel";
-            this.alarmStatusLabel.Size = new System.Drawing.Size(470, 45);
+            this.alarmStatusLabel.Size = new System.Drawing.Size(470, 77);
             this.alarmStatusLabel.TabIndex = 2;
             this.alarmStatusLabel.Text = "Будильник не установлен";
             this.alarmStatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // alarmSetButton
             // 
-            this.alarmSetButton.Location = new System.Drawing.Point(165, 305);
+            this.alarmSetButton.Font = new System.Drawing.Font("Impact", 35F);
+            this.alarmSetButton.Location = new System.Drawing.Point(21, 305);
             this.alarmSetButton.Name = "alarmSetButton";
-            this.alarmSetButton.Size = new System.Drawing.Size(130, 45);
+            this.alarmSetButton.Size = new System.Drawing.Size(274, 114);
             this.alarmSetButton.TabIndex = 3;
             this.alarmSetButton.Text = "Установить";
             this.alarmSetButton.UseVisualStyleBackColor = true;
@@ -327,13 +347,24 @@
             // 
             // alarmCancelButton
             // 
+            this.alarmCancelButton.Font = new System.Drawing.Font("Impact", 35F);
             this.alarmCancelButton.Location = new System.Drawing.Point(325, 305);
             this.alarmCancelButton.Name = "alarmCancelButton";
-            this.alarmCancelButton.Size = new System.Drawing.Size(130, 45);
+            this.alarmCancelButton.Size = new System.Drawing.Size(266, 114);
             this.alarmCancelButton.TabIndex = 4;
             this.alarmCancelButton.Text = "Отменить";
             this.alarmCancelButton.UseVisualStyleBackColor = true;
             this.alarmCancelButton.Click += new System.EventHandler(this.AlarmCancelButton_Click);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Impact", 25F);
+            this.label2.Location = new System.Drawing.Point(194, 120);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(222, 42);
+            this.label2.TabIndex = 6;
+            this.label2.Text = "Выбрать звук";
             // 
             // Form1
             // 
@@ -356,8 +387,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.timerMinutes)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.timerSeconds)).EndInit();
             this.alarmPage.ResumeLayout(false);
+            this.alarmPage.PerformLayout();
             this.ResumeLayout(false);
 
         }
+
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
     }
 }

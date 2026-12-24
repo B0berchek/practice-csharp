@@ -9,3 +9,14 @@ C:\Users\Public\11ОП\Шефов Артём\WinFormTimer\obj\Debug\WinFormTimer
 C:\Users\Public\11ОП\Шефов Артём\WinFormTimer\obj\Debug\WinFormTimer.csproj.CoreCompileInputs.cache
 C:\Users\Public\11ОП\Шефов Артём\WinFormTimer\obj\Debug\WinFormTimer.exe
 C:\Users\Public\11ОП\Шефов Артём\WinFormTimer\obj\Debug\WinFormTimer.pdb
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\bin\Debug\WinFormTimer.exe.config
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\bin\Debug\WinFormTimer.exe
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\bin\Debug\WinFormTimer.pdb
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormTimer.csproj.AssemblyReference.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormTimer.csproj.SuggestedBindingRedirects.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormTimer.Form1.resources
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormTimer.Properties.Resources.resources
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormTimer.csproj.GenerateResource.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormTimer.csproj.CoreCompileInputs.cache
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormTimer.exe
+C:\Users\Public\11ОП\Шефов Артём\practice-csharp\obj\Debug\WinFormTimer.pdb
